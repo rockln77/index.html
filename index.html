@@ -509,6 +509,55 @@ body.locked .appDock{display:none}#view-results #out:not(.hide){display:flex}
 .historyMeta{flex:1;min-width:0}.historyMeta strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#edf6ff}.historyMeta small{display:block;color:#91a9c5;margin-top:5px;font-size:.72rem}
 .historyActions{display:flex;gap:6px;flex-wrap:wrap}.historyActions button{margin:0;padding:8px 10px;font-size:.72rem}.historyEmpty{text-align:center;padding:35px 16px;color:#91a9c5}.historyEmpty b{display:block;color:#e5f2ff;margin:10px 0 5px}
 @media(max-width:700px){.appDock{grid-template-columns:repeat(5,minmax(0,1fr));width:calc(100% - 12px);gap:2px;padding:5px}.dockTab{padding:4px 2px}.dockTab span{font-size:1.05rem}.dockTab b{font-size:.53rem}.historyItem{align-items:flex-start;flex-wrap:wrap}.historyActions{width:100%;padding-inline-start:56px}.historyActions button{flex:1}}
+/* --- إضافات النتائج: تصدير CSV، خط سير الرقم، تعارض الأبراج --- */
+#pdfExportCard .exportRow{grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+#pdfExportCard .exportRow button{margin-top:0;width:100%}
+#csvBtn{background:linear-gradient(110deg,#7ef0d0,#a8f5c9);color:#06231a}
+#csvNote{margin:8px 0 0}
+@media(max-width:560px){#pdfExportCard .exportRow{grid-template-columns:1fr}}
+.numRow{cursor:pointer}
+.numRow:hover .tripToggle,.numRow:focus .tripToggle{color:var(--accent)}
+.numRow:focus-visible{outline:1px dashed rgba(113,229,212,.5);outline-offset:2px}
+.tripToggle{font-family:var(--font-mono);color:#6fae91;font-size:.8rem;margin-inline-start:7px}
+.tripPanel{margin-top:8px;padding:12px 13px;border:1px dashed rgba(113,229,212,.34);border-radius:12px;background:rgba(8,19,35,.66)}
+.tripHead{font:800 .8rem var(--font-mono);color:#a8f0e9;letter-spacing:.04em;margin-bottom:4px}
+.tripSummary{font-size:.8rem;color:#cfe3f6;line-height:1.85}
+.tripDwell{margin:9px 0 4px;padding:9px 10px;border:1px solid rgba(139,171,218,.14);border-radius:10px;background:rgba(25,41,69,.5)}
+.tripDwellHead{font-size:.72rem;color:#8eece3;font-weight:800;margin-bottom:4px}
+.tripDwellRow{display:flex;justify-content:space-between;gap:10px;font-size:.76rem;color:#cfe3f6;padding:3px 0;flex-wrap:wrap}
+.tripDwellRow b{font-family:var(--font-mono);color:#eafcff;font-weight:700}
+.tripRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin-top:6px;border:1px solid rgba(139,171,218,.12);border-radius:10px;background:rgba(25,41,69,.6);font-size:.78rem}
+.tripRowMain{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tripWhen{font: .78rem ui-monospace,Consolas,monospace;direction:ltr;text-align:left;color:#d8e8fa}
+.tripSite{color:#e8f4ff;font-weight:700}
+.tripSite a{color:#8eece3;margin-inline-start:7px;font-weight:400}
+.tripKind{font-size:.72rem;color:#8eece3;background:rgba(99,230,223,.08);border:1px solid rgba(99,230,223,.16);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.tripNote{font-size:.72rem;color:#91a9c5;margin-top:8px}
+@media(max-width:560px){.tripRow{align-items:flex-start;flex-direction:column}.tripKind{align-self:flex-start}}
+/* --- v5: heatmap · auto summary · per-day · new numbers · compare chips --- */
+#pdfExportCard .exportRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+#htmlBtn{background:linear-gradient(110deg,#ffd166,#ffe9b0);color:#2a1c02}
+#htmlNote{margin:8px 0 0}
+.heatCanvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid rgba(139,171,218,.18);background:#071322;cursor:crosshair}
+.heatInfo{margin-top:10px;padding:10px 12px;border:1px solid rgba(139,171,218,.14);border-radius:10px;background:rgba(25,41,69,.55);font-size:.8rem;color:#cfe3f6;line-height:1.7}
+.heatInfoName{font-weight:800;color:#eafcff}
+.heatInfoMeta{color:#9fb6d0;font-size:.76rem}
+.heatInfo a{color:#8eece3}
+.heatLegend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.75rem;color:#9fb6d0}
+.heatLegItem{display:inline-flex;align-items:center;gap:6px}
+.heatDot{border-radius:50%;display:inline-block;box-shadow:0 0 10px rgba(255,150,80,.4)}
+.heatLegItem b{font-family:var(--font-mono);color:#eafcff}
+.heatLegNote{color:#8aa3bd}
+.heatAxis{font-size:.72rem;color:#8aa3bd;margin-top:8px;font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;text-align:center}
+.autoSummary{border-top-color:#ffd166}
+.autoLine{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(139,171,218,.12);font-size:.84rem}
+.autoLine:last-child{border-bottom:0}
+.autoLabel{color:#8eece3;font-weight:800;white-space:nowrap}
+.autoValue{color:#eafcff;text-align:left;unicode-bidi:plaintext;flex:1}
+.cmpChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cmpChip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid rgba(113,229,212,.25);border-radius:8px;background:rgba(99,230,223,.07);font-size:.75rem;color:#dff6ff}
+.cmpChipX{background:transparent;border:0;color:#9fb6d0;font-size:.8rem;padding:0;margin:0;cursor:pointer;width:auto;min-height:0;line-height:1}
+@media(max-width:560px){#pdfExportCard .exportRow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -558,7 +607,7 @@ body.locked .appDock{display:none}#view-results #out:not(.hide){display:flex}
 <label data-i18n="profile_label" for="profile">Sheet type</label>
 <select id="profile">
 <option data-i18n="profile_auto" value="auto">Automatic (detects type from columns)</option>
-<option value="OR">OR</option><option value="VOD">VOD</option>
+<option data-i18n="profile_or2" value="OR2">OR 2 — بيانات الهدف فوق</option><option value="OR">OR</option><option value="VOD">VOD</option>
 <option data-i18n="profile_manual" value="manual">Manual (pick columns myself)</option>
 </select>
 </section>
@@ -610,7 +659,7 @@ body.locked .appDock{display:none}#view-results #out:not(.hide){display:flex}
 <div class="card hide" id="pdfExportCard">
 <h2>📄 تصدير التقرير</h2>
 <p class="note" style="margin:0">تصدير جميع نتائج التحليل والرسوم البيانية في تقرير PDF مستقل.</p>
-<button data-i18n="export_btn" id="exportBtn">⬇ تصدير التقرير PDF</button>
+<div class="row exportRow"><button data-i18n="export_btn" id="exportBtn">⬇ تصدير التقرير PDF</button><button data-i18n="csv_btn" id="csvBtn" type="button">⬇ تصدير CSV</button><button data-i18n="export_html_btn" id="htmlBtn" type="button">⬇ تصدير HTML</button></div><div class="note" id="csvNote"></div><div class="note" id="htmlNote"></div>
 <p class="note" style="margin:7px 0 0">هيفتح معاينة التقرير؛ اختار «حفظ كملف PDF» علشان تحفظه على جهازك.</p>
 </div></section><section class="appView" data-view="history" hidden="True" id="view-history">
 <div class="card">
@@ -632,6 +681,10 @@ var I18N = {
     adv_closed: "⚙ Advanced settings", adv_open: "▲ Hide advanced settings",
     adv_columns_title: "Column mapping", adv_columns_note: "Automatic selection is used when possible. Change a field here only when needed.", adv_analysis_title: "Analysis preferences",
     profile_label: "Sheet type", profile_auto: "Automatic (detects type from columns)", profile_manual: "Manual (pick columns myself)",
+    profile_or2: "OR 2 — target block on top",
+    msg_header_row: "header read from row {n}",
+    extra_target_imei: "Target IMEI",
+    extra_target_imsi: "Target IMSI",
     cNum_label: "Column with the contacted numbers", cSite_label: "Tower / site name column — optional",
     cType_label: "Contact type column (call / message) — optional", cLat_label: "Latitude column", cLon_label: "Longitude column",
     topN_label: "Numbers to show", minCount_label: "Hide numbers seen fewer than", prec_label: "Tower clustering precision",
@@ -647,7 +700,7 @@ var I18N = {
     msg_notfound_profile: " ⚠ {k}-type columns aren't in this sheet, pick columns yourself from advanced settings.",
     msg_manual: "Manual mode: pick the columns yourself from advanced settings.",
     msg_noauto: "Couldn't auto-detect this sheet's type. Open advanced settings and pick the columns yourself.",
-    err_read: "Couldn't read this file. Try Excel or CSV instead.", err_old_xls: "Old .xls files aren't supported. Open it in Excel and save as .xlsx or .csv.",
+    err_read: "Couldn't read this file. Try Excel or CSV instead.", err_old_xls: "Couldn't read this .xls file. Try saving it as .xlsx or .csv.",
     err_empty: "The sheet is empty or has only one row.", err_notype: "No rows set as calls or messages.",
     scan1: "Scanning records...", scan2: "Analyzing coordinates...", scan3: "Extracting patterns...", scan4: "Compiling results...",
     all_label: "All", calls_label: "Calls", messages_label: "Messages", ignore_label: "Ignore",
@@ -668,7 +721,67 @@ var I18N = {
     csv_num: "Number", csv_count: "Times contacted", csv_filename: "analysis_results.csv",
     manual_name_ph: "Add a manual label...", manual_save: "Save",
     reset_confirm: "Clear the loaded file and all results?",
-    autolock_msg: "Locked automatically after inactivity. Enter your password to continue."
+    autolock_msg: "Locked automatically after inactivity. Enter your password to continue.",
+    csv_btn: "⬇ Export CSV",
+    csv_need_run: "Run the analysis first, then export the CSV.",
+    csv_done: "CSV downloaded: {name}",
+    csv_fail: "Couldn't download the file. Try another browser.",
+    col_rank: "Rank", col_number: "Number", col_calls: "Calls", col_site: "Tower / site name",
+    col_lat: "Latitude", col_lon: "Longitude", col_records: "Records",
+    trip_title: "Trip line — {n}",
+    trip_count_records: "{r} records", trip_count_towers: "{t} towers",
+    trip_first: "first", trip_last: "last",
+    trip_toggle: "Click to see this number's trip line",
+    trip_dwell_head: "Dwell time per tower",
+    trip_visits: "{n} visit(s)",
+    trip_open: "last visit still open",
+    trip_no_time: "no timestamp",
+    trip_no_tower: "no tower",
+    trip_map: "map",
+    trip_record: "Record",
+    trip_note: "Dwell time is the gap between consecutive records while the number stayed on the same tower.",
+    conflict_title: "Same number, two towers in the same minute",
+    conflict_sub: "{n} case(s): the same number showed up on two different towers within the same minute.",
+    conflict_show: "Show details",
+    conflict_hide: "Hide details",
+    conflict_window: "Conflict window: the same minute (60 seconds).",
+    conflict_more: "Showing the first {n} of {m} cases.",
+    conflict_pair: "Tower A: {a} ↔ Tower B: {b}",
+    conflict_cols: "Number · Timestamp · Tower A ↔ Tower B",
+    export_html_btn: "⬇ Export HTML",
+    html_done: "Report downloaded: {name}",
+    html_fail: "Couldn't download the report. Try another browser.",
+    heat_title: "🗺️ Tower heatmap",
+    heat_note: "A relative spatial plot built from the tower coordinates in the sheet — not a street map, and no map tiles are downloaded.",
+    heat_hint: "Tap or click any dot to see the tower name, its record count and a Google Maps link.",
+    heat_legend: "dot size and colour grow with the record count",
+    heat_records: "{n} records",
+    auto_summary_title: "🧾 Automatic summary",
+    auto_records: "Total records",
+    auto_numbers: "unique numbers",
+    auto_range: "Date range",
+    auto_top_numbers: "Top 5 numbers",
+    auto_top_towers: "Top 3 towers",
+    perday_title: "📅 Day-by-day analysis",
+    perday_busiest_day: "Busiest day",
+    perday_busiest_hour: "Busiest hour",
+    perday_top_days: "Top 5 days",
+    perday_top_hours: "Top 5 hours",
+    new_numbers_title: "🆕 Numbers seen after a date",
+    new_numbers_note: "Pick a date to list the numbers whose first appearance in this sheet comes after the end of that day.",
+    new_numbers_btn: "Show",
+    new_numbers_need_date: "Pick a date first.",
+    new_numbers_none: "No number first appeared after that date.",
+    new_numbers_count: "{n} number(s) first seen after {d}",
+    new_numbers_first: "First seen",
+    new_numbers_records: "{n} records",
+    new_numbers_towers: "{n} towers",
+    new_numbers_no_time: "Numbers without a usable date and time are not counted here.",
+    cmp_file_line: "↳ {f} — {n} times",
+    cmp_target_short: "target: {t}",
+    cmp_shared_files: "{n} — appears in {c} files",
+    cmp_remove: "Remove file",
+    cmp_add_hint: "You can add more than two files: pick more and they are added to the list."
   },
   ar: {
     h1_title: "🛰️ محطة التحليل", sub_tagline: "اتصال آمن // البيانات بتتعالج محليا على جهازك ومش بتترفع لأي مكان",
@@ -676,6 +789,10 @@ var I18N = {
     ready_label: "الملف جاهز للتحليل", adv_file_title: "خيارات الملف والشيت", adv_closed: "⚙ الإعدادات المتقدمة", adv_open: "▲ إخفاء الإعدادات المتقدمة",
     adv_columns_title: "اختيار الأعمدة", adv_columns_note: "الأداة بتختار الأعمدة تلقائيًا لو قدرت. غيّر الاختيارات هنا عند الحاجة فقط.", adv_analysis_title: "تفضيلات التحليل",
     profile_label: "نوع الشيت", profile_auto: "تلقائي (يتعرف على النوع من الأعمدة)", profile_manual: "يدوي (أختار الأعمدة بنفسي)",
+    profile_or2: "OR 2 — بيانات الهدف فوق",
+    msg_header_row: "الهيدر اتقرأ من الصف {n}",
+    extra_target_imei: "IMEI الهدف",
+    extra_target_imsi: "IMSI الهدف",
     cNum_label: "عمود الأرقام اللي بيتواصل معاها", cSite_label: "عمود اسم البرج / الموقع — اختياري",
     cType_label: "عمود نوع التواصل (مكالمة / رسالة) — اختياري", cLat_label: "عمود خط العرض (Latitude)", cLon_label: "عمود خط الطول (Longitude)",
     topN_label: "عدد الأرقام في النتيجة", minCount_label: "اخفِ الأرقام الأقل تكراراً من", prec_label: "دقة تجميع الأبراج",
@@ -691,7 +808,7 @@ var I18N = {
     msg_notfound_profile: " ⚠ أعمدة نوع {k} مش موجودة في الشيت ده، اختار الأعمدة بنفسك من إعدادات متقدمة.",
     msg_manual: "وضع يدوي: اختار الأعمدة بنفسك من إعدادات متقدمة.",
     msg_noauto: "مانعرفش نوع الشيت ده تلقائيا، افتح إعدادات متقدمة واختار الأعمدة بنفسك.",
-    err_read: "مقدرتش أقرأ الملف ده. جرب Excel أو CSV تاني.", err_old_xls: "ملف xls القديم مش مدعوم. افتحه في Excel واحفظه بصيغة xlsx أو CSV.",
+    err_read: "مقدرتش أقرأ الملف ده. جرب Excel أو CSV تاني.", err_old_xls: "مقدرتش أقرأ ملف xls ده. جربه xlsx أو CSV.",
     err_empty: "الشيت فاضي أو فيه صف واحد بس.", err_notype: "محددتش أي نوع كمكالمات أو رسايل.",
     scan1: "جاري فحص السجلات...", scan2: "تحليل الإحداثيات...", scan3: "استخراج الأنماط...", scan4: "تجميع النتائج...",
     all_label: "الكل", calls_label: "المكالمات", messages_label: "الرسايل", ignore_label: "تجاهل",
@@ -712,7 +829,67 @@ var I18N = {
     csv_num: "الرقم", csv_count: "عدد مرات التواصل", csv_filename: "نتائج_التحليل.csv",
     manual_name_ph: "ضيف اسم يدوي...", manual_save: "حفظ",
     reset_confirm: "تفضي الملف المحمل وكل النتايج؟",
-    autolock_msg: "اتقفلت تلقائي بعد فترة من غير استخدام. ادخل الباسورد للمتابعة."
+    autolock_msg: "اتقفلت تلقائي بعد فترة من غير استخدام. ادخل الباسورد للمتابعة.",
+    csv_btn: "⬇ تصدير CSV",
+    csv_need_run: "اعمل التحليل الأول، وبعد كده اصدّر CSV.",
+    csv_done: "تم تنزيل ملف CSV: {name}",
+    csv_fail: "مقدرتش أنزّل الملف. جرب متصفح تاني.",
+    col_rank: "الترتيب", col_number: "الرقم", col_calls: "عدد المكالمات", col_site: "اسم البرج / الموقع",
+    col_lat: "خط العرض", col_lon: "خط الطول", col_records: "عدد السجلات",
+    trip_title: "خط سير الرقم — {n}",
+    trip_count_records: "{r} سجل", trip_count_towers: "{t} برج",
+    trip_first: "أول سجل", trip_last: "آخر سجل",
+    trip_toggle: "اضغط تشوف خط سير الرقم",
+    trip_dwell_head: "مدة البقاء في كل برج",
+    trip_visits: "{n} زيارة",
+    trip_open: "آخر زيارة مفتوحة",
+    trip_no_time: "من غير تاريخ",
+    trip_no_tower: "من غير برج",
+    trip_map: "خريطة",
+    trip_record: "سجل",
+    trip_note: "مدة البقاء = الفرق بين كل سجلين ورا بعض وهو على نفس البرج.",
+    conflict_title: "فيه تعارض في نفس الدقيقة",
+    conflict_sub: "{n} حالة: نفس الرقم ظهر على برجين مختلفين في نفس الدقيقة.",
+    conflict_show: "اعرض التفاصيل",
+    conflict_hide: "اخفي التفاصيل",
+    conflict_window: "نافذة التعارض: نفس الدقيقة (٦٠ ثانية).",
+    conflict_more: "تم عرض أول {n} من أصل {m} حالة.",
+    conflict_pair: "برج أ: {a} ↔ برج ب: {b}",
+    conflict_cols: "الرقم · التوقيت · برج أ ↔ برج ب",
+    export_html_btn: "⬇ تصدير HTML",
+    html_done: "تم تنزيل التقرير: {name}",
+    html_fail: "مقدرتش أنزّل التقرير. جرب متصفح تاني.",
+    heat_title: "🗺️ خريطة حرارية للأبراج",
+    heat_note: "مخطط مكاني نسبي مبني على إحداثيات الأبراج في الشيت — مش خريطة شوارع، ومفيش أي خرائط بتتحمل من النت.",
+    heat_hint: "اضغط على أي نقطة تشوف اسم البرج وعدد سجلاته ولينك جوجل مابس.",
+    heat_legend: "حجم النقطة ولونها بيزيدوا مع عدد السجلات",
+    heat_records: "{n} سجل",
+    auto_summary_title: "🧾 ملخص تلقائي",
+    auto_records: "إجمالي السجلات",
+    auto_numbers: "أرقام فريدة",
+    auto_range: "الفترة الزمنية",
+    auto_top_numbers: "أكتر ٥ أرقام",
+    auto_top_towers: "أكتر ٣ أبراج",
+    perday_title: "📅 تحليل يومي",
+    perday_busiest_day: "أكتر يوم",
+    perday_busiest_hour: "أكتر ساعة",
+    perday_top_days: "أعلى ٥ أيام",
+    perday_top_hours: "أعلى ٥ ساعات",
+    new_numbers_title: "🆕 أرقام ظهرت بعد تاريخ",
+    new_numbers_note: "اختار تاريخ، وهتلاقي الأرقام اللي أول ظهور ليها في الشيت بعد آخر اليوم ده.",
+    new_numbers_btn: "اعرض",
+    new_numbers_need_date: "اختار تاريخ الأول.",
+    new_numbers_none: "مفيش أرقام ظهرت بعد التاريخ ده.",
+    new_numbers_count: "{n} رقم أول ظهور لهم بعد {d}",
+    new_numbers_first: "أول ظهور",
+    new_numbers_records: "{n} سجل",
+    new_numbers_towers: "{n} برج",
+    new_numbers_no_time: "الأرقام اللي ملهاش تاريخ ووقت واضح مش بتتحسب هنا.",
+    cmp_file_line: "↳ {f} — {n} مرة",
+    cmp_target_short: "الهدف: {t}",
+    cmp_shared_files: "{n} — ظهر في {c} ملف",
+    cmp_remove: "شيل الملف",
+    cmp_add_hint: "تقدر تضيف أكتر من ملفين: اختار ملفات تانية وهتتضاف للقائمة."
   }
 };
 var LANG = "ar";
@@ -778,21 +955,27 @@ $("resetBtn").addEventListener("click", function () {
 
 $("file").addEventListener("change", function (e) {
   var f = e.target.files[0];
-  if (!f) return;
+  if (f) loadWorkbookFromFile(f);
+});
+function loadWorkbookFromFile(f) {
   window.saCurrentFileName = f.name;
   window.saCurrentArchiveId = "archive_" + Date.now() + "_" + Math.random().toString(36).slice(2, 9);
   $("out").classList.add("hide");
-  parseAny(f).then(function (res) {
+  return parseAny(f).then(function (res) {
     wb = res;
     var s = $("sheet"); s.textContent = "";
     res.SheetNames.forEach(function (n) { var o = document.createElement("option"); o.value = n; o.textContent = n; s.appendChild(o); });
+    // Open the data sheet (the one with the most rows), not a small "Subscriber Info" sheet.
+    var pick = res.SheetNames[0], pickRows = -1;
+    res.SheetNames.forEach(function (n) { var g = res.Sheets[n] || []; if (g.length > pickRows) { pickRows = g.length; pick = n; } });
+    if (pick) s.value = pick;
     $("sheetBox").classList.toggle("hide", res.SheetNames.length < 2);
     loadSheet();
     document.dispatchEvent(new CustomEvent("saWorkbookLoaded"));
   }).catch(function (er) {
     setMsgKey(er === 2 ? "err_old_xls" : "err_read", null, true);
   });
-});
+}
 $("sheet").addEventListener("change", function(){ loadSheet(); document.dispatchEvent(new CustomEvent("saWorkbookLoaded")); });
 
 function fill(id, headers, rx) {
@@ -805,8 +988,47 @@ function fill(id, headers, rx) {
   if (guess >= 0) s.value = guess;
 }
 
+/* ---- header-row detection: the sheet may start with a title or a subscriber block ---- */
+var HEADER_KEYS = {};
+("TARGETMSISDN OTHERMSISDN BNUMBER FULLDATE CALLTIME CELLLAT CELLLONG LATITUDE LONGITUDE " +
+ "EVENTSTARTTIME EVENTDIRECTION CALLDURATION CELLADDRESS SITEADDRESS ANUMBER MSISDN SUBIDVAL " +
+ "FIRSTNAME TARGETIMEI TARGETIMSI OTHERNAME OTHERID OTHERADDRESS OTHERIDTYPE TARGETIMEITYPE " +
+ "EVENTTYPE SERVICETYPE DURATION STARTTIME DATETIME").split(" ").forEach(function (k) { HEADER_KEYS[k] = 1; });
+function headerRowScore(row) {
+  var n = 0;
+  (row || []).forEach(function (c) { var k = normH(c); if (k && HEADER_KEYS[k]) n++; });
+  return n;
+}
+function detectHeaderRow(grid) {
+  var best = 0, bestScore = -1, limit = Math.min(40, grid.length);
+  for (var i = 0; i < limit; i++) {
+    var sc = headerRowScore(grid[i]);
+    if (sc > bestScore) { bestScore = sc; best = i; }
+  }
+  if (bestScore < 2) {
+    best = 0;
+    for (var j = 0; j < grid.length; j++) { if ((grid[j] || []).filter(filled).length >= 2) { best = j; break; } }
+  }
+  return { row: best, score: Math.max(bestScore, 0) };
+}
+function normalizeSheet(grid) {
+  if (!grid || !grid.length) return { rows: grid || [], headerRow: 0 };
+  var det = detectHeaderRow(grid), hr = det.row;
+  var header = (grid[hr] || []).slice();
+  var body = grid.slice(hr + 1);
+  // Drop leading columns that are empty in the header row and in every data row below it.
+  var drop = 0;
+  while (drop < header.length && !filled(header[drop]) && !body.some(function (r) { return filled(r[drop]); })) drop++;
+  if (drop > 0) {
+    header = header.slice(drop);
+    body = body.map(function (r) { return r.slice(drop); });
+  }
+  return { rows: [header].concat(body), headerRow: hr, score: det.score, droppedCols: drop };
+}
+var sheetHeaderRow = 0;
 function loadSheet() {
-  rows = wb.Sheets[$("sheet").value];
+  var norm = normalizeSheet(wb.Sheets[$("sheet").value]);
+  rows = norm.rows; sheetHeaderRow = norm.headerRow;
   if (rows.length < 2) { setMsgKey("err_empty", null, true); $("cols").classList.add("hide"); return; }
   var headers = rows[0].map(function (h, i) { return String(h).trim() || ("Col " + (i + 1)); });
   fill("cNum", headers, /b.?number|called|dest|other|target|رقم|الطرف|المطلوب/i);
@@ -819,7 +1041,8 @@ function loadSheet() {
   var tg = -1;
   headers.forEach(function (h, i) { var o = document.createElement("option"); o.value = i; o.textContent = h; ts.appendChild(o); if (tg < 0 && /type|kind|service|نوع|خدمة|category|event/i.test(h) && !/imei|id.?type/i.test(h)) tg = i; });
   ts.value = tg; buildTypeMap();
-  setMsgKey("msg_loaded", { n: rows.length - 1 });
+  if (sheetHeaderRow > 0) setMsg(t("msg_loaded", { n: rows.length - 1 }) + " · " + t("msg_header_row", { n: sheetHeaderRow + 1 }));
+  else setMsgKey("msg_loaded", { n: rows.length - 1 });
   $("cols").classList.remove("hide");
   curHeaders = headers; applyProfile();
   try {
@@ -850,6 +1073,22 @@ function cleanNum(v) {
 }
 
 var PROFILES = {
+  OR2: {
+    num: "OTHERMSISDN", lat: "CELLLAT", lon: "CELLLONG", site: "CELLADDRESS", type: "EVENTDIRECTION",
+    sig: ["TARGETMSISDN", "OTHERMSISDN", "CELLLAT", "CELLLONG"],
+    timeRx: null,
+    targetRx: /^target.?msisdn$/i,
+    dateRx: /^event.?start.?time$/i,
+    durationRx: /^call.?duration$/i,
+    blockAbove: true, subscriber: true,
+    extraDefs: [
+      { key: "extra_target_imei", rx: /^target.?imei$/i },
+      { key: "extra_target_imsi", rx: /^target.?imsi$/i },
+      { key: "extra_name", rx: /^other.?name$/i },
+      { key: "extra_id", rx: /^other.?id$/i },
+      { key: "extra_address", rx: /^other.?address$/i }
+    ]
+  },
   OR: {
     num: "OTHERMSISDN", lat: "CELLLAT", lon: "CELLLONG", site: "CELLADDRESS", type: "EVENTDIRECTION",
     sig: ["TARGETMSISDN", "OTHERMSISDN", "CELLLAT", "CELLLONG"],
@@ -857,6 +1096,7 @@ var PROFILES = {
     targetRx: /^target.?msisdn$/i,
     dateRx: /^event.?start.?time$/i,
     durationRx: /^call.?duration$/i,
+    subscriber: true,
     extraDefs: [
       { key: "extra_name", rx: /^other.?name$/i },
       { key: "extra_id", rx: /^other.?id$/i },
@@ -889,6 +1129,7 @@ function applyProfile() {
     if (hit) return;
     var pr = PROFILES[n];
     var ok = mode === "auto" ? pr.sig.every(function (k) { return findCol(k) >= 0; }) : (findCol(pr.num) >= 0 && findCol(pr.lat) >= 0 && findCol(pr.lon) >= 0);
+    if (ok && mode === "auto" && pr.blockAbove && !(sheetHeaderRow > 0)) ok = false;
     if (ok) hit = n;
   });
   if (hit) {
@@ -925,7 +1166,7 @@ function buildTypeMap() {
   var ti = +$("cType").value;
   if (ti < 0) { box.classList.add("hide"); return; }
   var cnt = {};
-  for (var r = 1; r < rows.length; r++) { var v = String(rows[r][ti] === undefined ? "" : rows[r][ti]).trim(); cnt[v] = (cnt[v] || 0) + 1; }
+  for (var r = 1; r < rows.length; r++) { var v = String(rows[r][ti] === undefined ? "" : rows[r][ti]).trim(); if (v) cnt[v] = (cnt[v] || 0) + 1; }
   var keys = Object.keys(cnt);
   if (keys.length > 30) { box.className = "note"; box.textContent = (LANG === "ar" ? "العمود ده فيه قيم كتير (" + keys.length + ") فغالبا مش عمود النوع. اختار عمود تاني." : "This column has too many distinct values (" + keys.length + "), so it's probably not the type column. Pick another."); return; }
   box.className = "";
@@ -962,12 +1203,16 @@ function mkCard(title) {
   var h = document.createElement("h2"); h.textContent = title; c.appendChild(h);
   var b = document.createElement("div"); c.appendChild(b); $("out").appendChild(c); return b;
 }
-function detectProfileForHeaders(headers) {
+function detectProfileForHeaders(headers, headerRow) {
   function nh(h) { return String(h).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function fc(key) { for (var i = 0; i < headers.length; i++) if (nh(headers[i]) === key) return i; return -1; }
   function fcrx(rx) { for (var i = 0; i < headers.length; i++) if (rx.test(headers[i])) return i; return -1; }
   var hit = null;
-  Object.keys(PROFILES).forEach(function (k) { if (!hit && PROFILES[k].sig.every(function (s) { return fc(s) >= 0; })) hit = k; });
+  Object.keys(PROFILES).forEach(function (k) {
+    if (hit || !PROFILES[k].sig.every(function (s) { return fc(s) >= 0; })) return;
+    if (PROFILES[k].blockAbove && !(headerRow > 0)) return;
+    hit = k;
+  });
   if (!hit) return null;
   var pr = PROFILES[hit];
   return {
@@ -977,10 +1222,10 @@ function detectProfileForHeaders(headers) {
 }
 async function loadTargetFile(file) {
   var wbx = await parseAny(file);
-  var sheetName = wbx.SheetNames[0], grid = wbx.Sheets[sheetName];
+  var sheetName = wbx.SheetNames[0], norm = normalizeSheet(wbx.Sheets[sheetName]), grid = norm.rows;
   if (grid.length < 2) return null;
   var headers = grid[0];
-  var det = detectProfileForHeaders(headers);
+  var det = detectProfileForHeaders(headers, norm.headerRow);
   if (!det || det.numIdx < 0) return { fileName: file.name, error: t("cmp_unrecognized") };
   var data = grid.slice(1);
   var counts = {};
@@ -991,13 +1236,36 @@ async function loadTargetFile(file) {
   return { fileName: file.name, profile: det.key, target: targetVal || file.name, counts: counts, extraMaps: extraMaps };
 }
 var cmpFilesSel = [];
-$("cmpFiles").addEventListener("change", function (e) {
-  cmpFilesSel = Array.prototype.slice.call(e.target.files);
-  $("cmpList").textContent = cmpFilesSel.length ? t("cmp_hint", { n: cmpFilesSel.length, list: cmpFilesSel.map(function (f) { return f.name; }).join(LANG === "ar" ? "، " : ", ") }) : "";
+function renderCmpList() {
+  var box = $("cmpList"); box.textContent = "";
+  if (!cmpFilesSel.length) { $("cmpBtn").disabled = true; return; }
+  var hint = document.createElement("div"); hint.className = "note";
+  hint.textContent = t("cmp_hint", { n: cmpFilesSel.length, list: cmpFilesSel.map(function (f) { return f.name; }).join(LANG === "ar" ? "، " : ", ") });
+  box.appendChild(hint);
+  var chips = document.createElement("div"); chips.className = "cmpChips"; box.appendChild(chips);
+  cmpFilesSel.forEach(function (f, i) {
+    var chip = document.createElement("span"); chip.className = "cmpChip";
+    var nm = document.createElement("span"); nm.textContent = f.name; chip.appendChild(nm);
+    var x = document.createElement("button"); x.type = "button"; x.className = "cmpChipX"; x.textContent = "✕";
+    x.title = t("cmp_remove"); x.setAttribute("aria-label", t("cmp_remove"));
+    x.onclick = function () { cmpFilesSel.splice(i, 1); renderCmpList(); };
+    chip.appendChild(x); chips.appendChild(chip);
+  });
+  var more = document.createElement("div"); more.className = "note"; more.textContent = t("cmp_add_hint"); box.appendChild(more);
   $("cmpBtn").disabled = cmpFilesSel.length < 2;
+}
+$("cmpFiles").addEventListener("change", function (e) {
+  Array.prototype.slice.call(e.target.files).forEach(function (f) {
+    var dup = cmpFilesSel.some(function (g) { return g.name === f.name && g.size === f.size; });
+    if (!dup) cmpFilesSel.push(f);
+  });
+  try { e.target.value = ""; } catch (err) {}
+  renderCmpList();
 });
-$("cmpBtn").addEventListener("click", async function () {
-  var out = $("cmpOut"); out.textContent = ""; $("cmpList").textContent = t("cmp_running");
+$("cmpBtn").addEventListener("click", function () { runCompare(); });
+async function runCompare() {
+  var out = $("cmpOut"); out.textContent = "";
+  var stat = document.createElement("div"); stat.className = "note"; stat.textContent = t("cmp_running"); out.appendChild(stat);
   var results = [];
   for (var i = 0; i < cmpFilesSel.length; i++) {
     try { var r = await loadTargetFile(cmpFilesSel[i]); results.push(r); }
@@ -1005,24 +1273,27 @@ $("cmpBtn").addEventListener("click", async function () {
   }
   var ok = results.filter(function (r) { return r && !r.error; });
   var bad = results.filter(function (r) { return !r || r.error; });
-  $("cmpList").textContent = t("cmp_result", { ok: ok.length, total: results.length, bad: bad.length ? t("cmp_bad", { n: bad.length }) : "" });
-  if (ok.length < 2) { out.textContent = t("cmp_need2"); return; }
+  stat.textContent = t("cmp_result", { ok: ok.length, total: results.length, bad: bad.length ? t("cmp_bad", { n: bad.length }) : "" });
+  if (ok.length < 2) { var n1 = document.createElement("div"); n1.className = "note"; n1.textContent = t("cmp_need2"); out.appendChild(n1); return; }
   var tally = {};
   ok.forEach(function (r, idx) { Object.keys(r.counts).forEach(function (n) { (tally[n] || (tally[n] = [])).push(idx); }); });
   var common = Object.keys(tally).filter(function (n) { return tally[n].length >= 2; }).sort(function (a, b) { return tally[b].length - tally[a].length; });
-  if (!common.length) { out.textContent = t("cmp_none"); return; }
+  if (!common.length) { var n2 = document.createElement("div"); n2.className = "note"; n2.textContent = t("cmp_none"); out.appendChild(n2); return; }
   common.forEach(function (n) {
     var card = document.createElement("div"); card.className = "item"; card.style.flexDirection = "column"; card.style.alignItems = "stretch";
-    var h = document.createElement("div"); h.className = "num"; h.textContent = t("cmp_shared", { n: n, c: tally[n].length }); card.appendChild(h);
+    var h = document.createElement("div"); h.className = "num"; h.textContent = t("cmp_shared_files", { n: n, c: tally[n].length }); card.appendChild(h);
     tally[n].forEach(function (idx) {
       var r = ok[idx], line = document.createElement("div"); line.className = "extra";
       var extraBits = Object.keys(r.extraMaps || {}).map(function (l) { return r.extraMaps[l][n] ? l + ": " + r.extraMaps[l][n] : null; }).filter(Boolean);
-      line.textContent = t("cmp_target_line", { t: r.target, n: r.counts[n] }) + (extraBits.length ? " — " + extraBits.join(LANG === "ar" ? "، " : ", ") : "");
+      var bits = [t("cmp_file_line", { f: r.fileName, n: r.counts[n] })];
+      if (r.target) bits.push(t("cmp_target_short", { t: r.target }));
+      if (extraBits.length) bits.push(extraBits.join(LANG === "ar" ? "، " : ", "));
+      line.textContent = bits.join(" — ");
       card.appendChild(line);
     });
     out.appendChild(card);
   });
-});
+}
 
 function buildExtraMaps(data, iN, extraCols) {
   var maps = {};
@@ -1111,21 +1382,85 @@ $("searchBtn").addEventListener("click", function () {
 });
 $("searchNum").addEventListener("keydown", function (e) { if (e.key === "Enter") $("searchBtn").click(); });
 
-$("exportBtn").addEventListener("click", function () {
-  if (!lastRun) return;
-  var oldTitle = document.title;
+function exportReportHTML(){
+  var css = "";
+  Array.prototype.forEach.call(document.querySelectorAll("style"), function (el) { css += el.textContent + "\n"; });
+  var html = buildReportClone().innerHTML;
+  return '<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + exportReportTitle + '</title><style>' + css + '</style></head><body class="printing-report">' + html + '</body></html>';
+}
+var exportReportTitle = "";
+function exportFallbackBar(html){
+  var old = document.getElementById("exportFallback");
+  if (old) old.remove();
+  var bar = document.createElement("div");
+  bar.id = "exportFallback";
+  bar.className = "no-print";
+  bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#0d1c16;border:1px solid #163a2c;border-radius:8px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-family:Tahoma,Arial,sans-serif;color:#d9ffe9;box-shadow:0 8px 30px rgba(0,0,0,.5)";
+  var txt = document.createElement("span");
+  txt.style.cssText = "font-size:13px;line-height:1.5";
+  txt.textContent = "لو نافذة الطباعة مفتحتش، نزّل التقرير كملف وافتحه من الملفات واطبعه من هناك.";
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.textContent = "⬇ نزّل التقرير";
+  btn.style.cssText = "flex:0 0 auto;background:#00ff9c;color:#03140d;border:0;border-radius:6px;padding:8px 12px;font-weight:700;font-family:inherit;font-size:13px";
+  btn.onclick = function () {
+    try {
+      var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = exportReportTitle + ".html";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    } catch (e) {}
+  };
+  var close = document.createElement("button");
+  close.type = "button";
+  close.textContent = "✕";
+  close.style.cssText = "flex:0 0 auto;background:transparent;color:#6fae91;border:0;font-size:16px;font-family:inherit;cursor:pointer";
+  close.onclick = function () { bar.remove(); };
+  bar.appendChild(txt); bar.appendChild(btn); bar.appendChild(close);
+  document.body.appendChild(bar);
+  setTimeout(function () { if (bar.parentNode) bar.remove(); }, 25000);
+}
+function exportReport(){
+  if (!lastRun) { alert("اعمل التحليل الأول، وبعد كده اصدّر التقرير."); return; }
   var reportDate = document.getElementById("printReportDate");
   if (reportDate) reportDate.textContent = new Date().toLocaleString("ar-EG");
-  document.title = "Analysis-Suite-Report-" + new Date().toISOString().slice(0,10);
+  exportReportTitle = "Analysis-Suite-Report-" + new Date().toISOString().slice(0, 10);
+  var html = exportReportHTML();
+  var w = null;
+  try { w = window.open("", "_blank"); } catch (e) { w = null; }
+  if (w && w.document) {
+    try {
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+      var src = document.querySelectorAll("canvas"), dst = w.document.querySelectorAll("canvas");
+      for (var i = 0; i < src.length && i < dst.length; i++) {
+        try {
+          dst[i].width = src[i].width; dst[i].height = src[i].height;
+          dst[i].getContext("2d").drawImage(src[i], 0, 0);
+        } catch (e) {}
+      }
+      setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 700);
+      exportFallbackBar(html);
+      return;
+    } catch (e) {}
+  }
+  var oldTitle = document.title;
+  document.title = exportReportTitle;
   document.body.classList.add("printing-report");
-  // Print layout contains the complete rendered report (including charts and any number-search results).
-  // In the system print dialog choose "Save as PDF" to create the PDF file.
-  window.print();
+  try { window.print(); } catch (e) {}
   window.setTimeout(function () {
     document.title = oldTitle;
     document.body.classList.remove("printing-report");
-  }, 1200);
-});
+  }, 1500);
+  exportFallbackBar(html);
+}
+$("exportBtn").addEventListener("click", exportReport);
+$("csvBtn").addEventListener("click", exportCSV);
+$("htmlBtn").addEventListener("click", exportStandaloneHTML);
 function parseTimeOfDay(v) {
   if (v === null || v === undefined || String(v).trim() === "") return null;
   if (typeof v === "number" || /^0?\.\d+$/.test(String(v).trim())) {
@@ -1167,28 +1502,51 @@ function recordDateTime(row, profile, headers) {
   return isNaN(d.getTime()) ? null : d;
 }
 function extractSubscriberInfo(workbook) {
-  var wanted = { FIRSTNAME:"subscriber_first", SUBIDVAL:"subscriber_id", NEIGHBORHOOD:"subscriber_neighborhood", STREET:"subscriber_street" };
-  var out = {}, names = workbook && workbook.SheetNames || [];
-  var sheetName = names.find(function(n){ return String(n).toUpperCase().replace(/[^A-Z0-9]/g, "").indexOf("SUBSCRIBERINFO") >= 0; });
-  if (!sheetName) return out;
-  var grid = workbook.Sheets[sheetName] || [];
-  function key(v){ return String(v === undefined ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
-  // Layout A: field names in a header row, values in the following row.
-  if (grid.length > 1) {
-    var head = grid[0].map(key);
-    Object.keys(wanted).forEach(function(k){ var ix=head.indexOf(k); if(ix>=0 && grid[1][ix]!==undefined) out[wanted[k]]=String(grid[1][ix]).trim(); });
-  }
-  // Layout B: field label in one cell and its value in the next non-empty cell (or below).
-  grid.forEach(function(row, ri){
-    row.forEach(function(cell, ci){
-      var k=key(cell); if(!wanted[k] || out[wanted[k]]) return;
-      var val="";
-      for(var j=ci+1;j<row.length;j++){ if(String(row[j]===undefined?"":row[j]).trim()){val=String(row[j]).trim();break;} }
-      if(!val && grid[ri+1]) val=String(grid[ri+1][ci]===undefined?"":grid[ri+1][ci]).trim();
-      if(val) out[wanted[k]]=val;
+  var wanted = { FIRSTNAME: "subscriber_first", SUBIDVAL: "subscriber_id", NEIGHBORHOOD: "subscriber_neighborhood", STREET: "subscriber_street" };
+  function key(v) { return String(v === undefined ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function want(cell) { var k = key(cell); return Object.prototype.hasOwnProperty.call(wanted, k) ? wanted[k] : ""; }
+  // The block is a header row of field names with the values directly below it.
+  function blockIn(grid) {
+    if (!grid || !grid.length) return null;
+    var best = -1, hits = 0;
+    for (var r = 0; r < Math.min(grid.length, 40); r++) {
+      var n = 0;
+      (grid[r] || []).forEach(function (c) { if (want(c)) n++; });
+      if (n > hits) { hits = n; best = r; }
+    }
+    if (best < 0 || hits < 1) return null;
+    var hdr = grid[best] || [], val = grid[best + 1] || [], out = {};
+    hdr.forEach(function (c, i) {
+      var w = want(c);
+      if (!w || out[w]) return;
+      var v = String(val[i] === undefined ? "" : val[i]).trim();
+      if (v) out[w] = v;
     });
-  });
-  return out;
+    return Object.keys(out).length ? out : null;
+  }
+  // Last resort: a label cell whose value sits in the cell below it.
+  function blockBelowLabel(grid) {
+    var out = {};
+    (grid || []).forEach(function (row, ri) {
+      (row || []).forEach(function (cell, ci) {
+        var w = want(cell);
+        if (!w || out[w]) return;
+        var below = grid[ri + 1] ? String(grid[ri + 1][ci] === undefined ? "" : grid[ri + 1][ci]).trim() : "";
+        if (below) out[w] = below;
+      });
+    });
+    return Object.keys(out).length ? out : null;
+  }
+  var sel = $("sheet") ? $("sheet").value : "";
+  var mainGrid = workbook && workbook.Sheets ? workbook.Sheets[sel] : null;
+  var out = blockIn(mainGrid);
+  if (!out) {
+    var names = (workbook && workbook.SheetNames) || [];
+    var sheetName = names.find(function (n) { return String(n).toUpperCase().replace(/[^A-Z0-9]/g, "").indexOf("SUBSCRIBERINFO") >= 0; });
+    if (sheetName) out = blockIn(workbook.Sheets[sheetName]);
+  }
+  if (!out) out = blockBelowLabel(mainGrid);
+  return out || {};
 }
 function appendInfoRows(container, info) {
   ["subscriber_first","subscriber_id","subscriber_neighborhood","subscriber_street"].forEach(function(k){
@@ -1275,7 +1633,7 @@ function runAnalysis() {
   [[t("summary_records"), data.length], [t("summary_numbers"), Object.keys(uniqNums).length]].forEach(function (pair) {
     var row = document.createElement("div"); row.className = "item";
     var l = document.createElement("span"); l.textContent = pair[0];
-    var v = document.createElement("span"); v.className = "cnt countup"; v.setAttribute("data-final", pair[1]); v.textContent = "0";
+    var v = document.createElement("span"); v.className = "cnt countup"; v.setAttribute("data-final", pair[1]); v.textContent = pair[1];
     row.appendChild(l); row.appendChild(v); sumBox.appendChild(row);
   });
   if (dateIdx >= 0) {
@@ -1285,6 +1643,7 @@ function runAnalysis() {
       var l2 = document.createElement("span"); l2.textContent = t("summary_range");
       var v2 = document.createElement("span"); v2.className = "cnt"; v2.style.fontFamily = "var(--font-mono)";
       v2.textContent = dayKey(allDates[0]) + "  →  " + dayKey(allDates[allDates.length - 1]);
+      v2.style.direction = "ltr"; v2.style.unicodeBidi = "isolate";
       row2.appendChild(l2); row2.appendChild(v2); sumBox.appendChild(row2);
     }
   }
@@ -1298,7 +1657,7 @@ function runAnalysis() {
         if (tv) { targetVal = tv; break; }
       }
     }
-    var subscriberInfo = prEarly && prEarly === PROFILES.OR ? extractSubscriberInfo(wb) : null;
+    var subscriberInfo = prEarly && prEarly.subscriber ? extractSubscriberInfo(wb) : null;
     if (targetVal || (subscriberInfo && Object.keys(subscriberInfo).length)) {
       var targetBox = mkCard(t("target_title"));
       var targetNum = document.createElement("div"); targetNum.className = "target";
@@ -1341,26 +1700,55 @@ function runAnalysis() {
   var extraCols = pr && pr.extraDefs ? pr.extraDefs.map(function (d) { return { label: t(d.key), idx: findColRx(d.rx) }; }).filter(function (e) { return e.idx >= 0; }) : [];
   var extraMaps = buildExtraMaps(data, iN, extraCols);
   renderDayChart(data, dateIdx);
+  renderPerDayCard({ data: data, pr: pr, headers: curHeaders });
   // Most contacted numbers: calls only.
   var callsAnalysis = analyze(callRows, iN, iA, iO, iSite, p);
+  function L(ar, en) { return LANG === "ar" ? ar : en; }
+  function mkShowAllBtn(label, onClick) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.className = "showAllBtn no-print";
+    b.style.cssText = "margin-top:10px;width:100%;background:transparent;color:var(--accent);border:1px dashed var(--accent-dim);border-radius:8px;padding:9px 10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer";
+    b.onclick = function () { b.disabled = true; b.remove(); onClick(); };
+    return b;
+  }
+  var durMap = {};
+  if (durIdx >= 0) callRows.forEach(function (row) { var n = cleanNum(row[iN] === undefined ? "" : row[iN]); var sec = parseFloat(row[durIdx]); if (n && isFinite(sec)) durMap[n] = (durMap[n] || 0) + sec; });
+
   var numbersBox = mkCard(t("top_numbers_title", { label: t("calls_label"), n: callRows.length }));
-  var numberKeys = Object.keys(callsAnalysis.counts).filter(function (n) { return callsAnalysis.counts[n] >= minCount; }).sort(function (x, y) { return callsAnalysis.counts[y] - callsAnalysis.counts[x]; }).slice(0, top);
-  numberKeys.forEach(function (n, i) {
-    var d = document.createElement("div"); d.className = "item";
+  var numberKeysAll = Object.keys(callsAnalysis.counts).filter(function (n) { return callsAnalysis.counts[n] >= minCount; }).sort(function (x, y) { return callsAnalysis.counts[y] - callsAnalysis.counts[x]; });
+  function appendNumber(n, i) {
+    var d = document.createElement("div"); d.className = "item numRow";
     var left = document.createElement("div");
     var s1 = document.createElement("span"); s1.className = "num"; s1.textContent = (i + 1) + ". " + n; left.appendChild(s1);
+    var tg = document.createElement("span"); tg.className = "tripToggle"; tg.textContent = "\u25be"; tg.title = t("trip_toggle"); left.appendChild(tg);
     Object.keys(extraMaps).forEach(function (label) { var v = extraMaps[label][n]; if (v) { var ex = document.createElement("div"); ex.className = "extra"; ex.textContent = label + ": " + v; left.appendChild(ex); } });
-    var duration = 0; if (durIdx >= 0) callRows.forEach(function(row){ if(cleanNum(row[iN] === undefined ? "" : row[iN]) === n){ var sec=parseFloat(row[durIdx]); if(isFinite(sec)) duration += sec; }});
+    var duration = durMap[n] || 0;
     if (duration) { var exd = document.createElement("div"); exd.className = "extra"; exd.textContent = t("extra_duration") + ": " + fmtDuration(duration); left.appendChild(exd); }
     var s2 = document.createElement("span"); s2.className = "cnt"; s2.textContent = callsAnalysis.counts[n]; d.appendChild(left); d.appendChild(s2); numbersBox.appendChild(d);
-  });
-  if (!numberKeys.length) numbersBox.appendChild(document.createTextNode(t("no_numbers")));
+    // خط سير الرقم: يتفتح عند الضغط على الصف، ومقفول افتراضياً.
+    var tripCtx = { data: data, iN: iN, iA: iA, iO: iO, iSite: iSite, p: p, pr: pr, headers: curHeaders.slice(), ti: ti, typeMap: typeMapForAnalysis };
+    function toggleTrip() { toggleTripPanel(d, n, tripCtx, tg); }
+    d.setAttribute("role", "button"); d.tabIndex = 0; d.title = t("trip_toggle");
+    d.addEventListener("click", toggleTrip);
+    d.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleTrip(); } });
+  }
+  numberKeysAll.slice(0, top).forEach(function (n, i) { appendNumber(n, i); });
+  if (!numberKeysAll.length) numbersBox.appendChild(document.createTextNode(t("no_numbers")));
+  else if (numberKeysAll.length > top) {
+    numbersBox.appendChild(mkShowAllBtn(L("عرض كل الأرقام (" + numberKeysAll.length + ")", "Show all numbers (" + numberKeysAll.length + ")"), function () {
+      numberKeysAll.slice(top).forEach(function (n, i) { appendNumber(n, top + i); });
+    }));
+  }
+
+  // تعارض الأبراج: نفس الرقم على برجين مختلفين في نفس الدقيقة. مقفول لحد ما المستخدم يطلبه.
+  var towerConflicts = findTowerConflicts(data, { iN: iN, iA: iA, iO: iO, iSite: iSite, p: p, pr: pr, headers: curHeaders }, CONFLICT_WINDOW_MS);
+  if (towerConflicts.length) mkConflictCard(towerConflicts, CONFLICT_WINDOW_MS);
 
   // Most common places aggregate calls and messages together, so each location is counted once across all record types.
   var allLocations = analyze(data, iN, iA, iO, iSite, p);
   var locBox = mkCard(t("top_locs_title", { label: t("all_label") }));
-  var locKeys = Object.keys(allLocations.locs).sort(function (x, y) { return allLocations.locs[y].c - allLocations.locs[x].c; }).slice(0, 5);
-  locKeys.forEach(function (k, i) {
+  var locKeysAll = Object.keys(allLocations.locs).sort(function (x, y) { return allLocations.locs[y].c - allLocations.locs[x].c; });
+  function appendLoc(k, i) {
     var q = allLocations.locs[k], la = q.sa / q.c, lo = q.so / q.c;
     var siteNames = Object.keys(q.sites || {}).sort(function (x, y) { return q.sites[y] - q.sites[x]; });
     var d = document.createElement("div"); d.className = "item locationItem";
@@ -1369,15 +1757,600 @@ function runAnalysis() {
     l.textContent = (i + 1) + ". " + (siteNames[0] || t("open_maps")); left.appendChild(l);
     if (siteNames.length > 1) { var names = document.createElement("div"); names.className = "extra"; names.textContent = t("site_others", { n: siteNames.slice(1, 3).join(LANG === "ar" ? "، " : ", ") }); left.appendChild(names); }
     var s2 = document.createElement("span"); s2.className = "cnt"; s2.textContent = q.c; d.appendChild(left); d.appendChild(s2); locBox.appendChild(d);
-  });
-  if (!locKeys.length) locBox.appendChild(document.createTextNode(t("no_locs")));
+  }
+  locKeysAll.slice(0, 5).forEach(function (k, i) { appendLoc(k, i); });
+  if (!locKeysAll.length) locBox.appendChild(document.createTextNode(t("no_locs")));
+  else if (locKeysAll.length > 5) {
+    locBox.appendChild(mkShowAllBtn(L("عرض كل المواقع (" + locKeysAll.length + ")", "Show all locations (" + locKeysAll.length + ")"), function () {
+      locKeysAll.slice(5).forEach(function (k, i) { appendLoc(k, 5 + i); });
+    }));
+  }
+
+  renderHeatmapCard({ data: data, iN: iN, iA: iA, iO: iO, iSite: iSite, p: p });
+
+  // Busiest tower in a time window (night after midnight, morning after 10).
+  function towerKeyOf(row) { return towerKeyFor(row, iSite, iA, iO, p); }
+  function topTowerInWindow(h0, h1) {
+    var counts = {}, total = 0, coordOf = {};
+    data.forEach(function (row) {
+      var dt = recordDateTime(row, pr, curHeaders);
+      if (!dt) return;
+      var hh = dt.getHours();
+      if (hh < h0 || hh >= h1) return;
+      var k = towerKeyOf(row); if (!k) return;
+      counts[k] = (counts[k] || 0) + 1; total++;
+      if (k.indexOf("|") > 0) { var pp = k.split("|"); coordOf[k] = { la: pp[0], lo: pp[1] }; }
+    });
+    var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    return { key: keys[0] || "", n: keys.length ? counts[keys[0]] : 0, total: total, towers: keys.length, coordOf: coordOf };
+  }
+  if (pr) {
+    var twBox = mkCard(L("أكتر برج حسب الوقت", "Busiest tower by time of day"));
+    [[0, 6, L("بعد ١٢ بليل (من ١٢ لـ ٦)", "After midnight (00:00-06:00)")], [10, 14, L("بعد ١٠ الصبح (من ١٠ لـ ٢)", "After 10 AM (10:00-14:00)")]].forEach(function (w) {
+      var res = topTowerInWindow(w[0], w[1]);
+      var rw = document.createElement("div"); rw.className = "item";
+      var left = document.createElement("div");
+      var lab = document.createElement("div"); lab.className = "extra"; lab.textContent = w[2]; left.appendChild(lab);
+      var nm = document.createElement("span"); nm.className = "num";
+      if (res.key) {
+        nm.textContent = res.key.indexOf("|") > 0 ? (L("إحداثيات ", "coords ") + res.key.replace("|", ", ")) : res.key;
+        if (res.coordOf[res.key]) {
+          var ma = document.createElement("a");
+          ma.href = "https://www.google.com/maps?q=" + res.coordOf[res.key].la + "," + res.coordOf[res.key].lo;
+          ma.target = "_blank"; ma.rel = "noopener"; ma.textContent = " ↗"; ma.style.color = "var(--accent)"; nm.appendChild(ma);
+        }
+      } else { nm.textContent = L("مفيش بيانات في الفترة دي", "No data in this window"); }
+      left.appendChild(nm);
+      if (res.key) { var sub = document.createElement("div"); sub.className = "extra"; sub.textContent = L("من إجمالي " + res.total + " سجل في الفترة · " + res.towers + " برج", "of " + res.total + " records in window · " + res.towers + " towers"); left.appendChild(sub); }
+      var cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = res.n;
+      rw.appendChild(left); rw.appendChild(cnt); twBox.appendChild(rw);
+    });
+    var twNote = document.createElement("p"); twNote.className = "note";
+    twNote.textContent = L("الفترات: ١٢ لـ ٦ الصبح، و١٠ لـ ٢ الضهر. لو عايزهم غير كده قوللي.", "Windows: 00-06 and 10-14. Tell me if you want them different.");
+    twBox.appendChild(twNote);
+  }
+  renderNewNumbersCard({ data: data, iN: iN, iA: iA, iO: iO, iSite: iSite, p: p, pr: pr, headers: curHeaders });
+  renderAutoSummary({ total: data.length, unique: Object.keys(uniqNums).length, dateIdx: dateIdx, data: data, numberKeys: numberKeysAll, counts: callsAnalysis.counts, locKeys: locKeysAll, locs: allLocations.locs });
   var nt = document.createElement("p"); nt.className = "note"; nt.textContent = t("footnote"); out.appendChild(nt);
   out.classList.remove("hide");
   out.scrollIntoView({ behavior: "smooth" });
-  lastRun = { data: data, iN: iN, iA: iA, iO: iO, iSite: iSite, p: p, extraMaps: extraMaps, ti: ti, typeSels: typeSels.map(function (o) { return { v: o.v, t: o.sel.value }; }), durIdx: durIdx, profile: pr, headers: curHeaders.slice() };
+  lastRun = { data: data, iN: iN, iA: iA, iO: iO, iSite: iSite, p: p, extraMaps: extraMaps, ti: ti, typeSels: typeSels.map(function (o) { return { v: o.v, t: o.sel.value }; }), durIdx: durIdx, profile: pr, headers: curHeaders.slice(), numberKeys: numberKeysAll, callsCounts: callsAnalysis.counts, durMap: durMap, locKeys: locKeysAll, locs: allLocations.locs, top: top, conflictWindowMs: CONFLICT_WINDOW_MS };
   document.dispatchEvent(new CustomEvent("saAnalysisSaved"));
   $("toolsBar").classList.remove("hide");
 }
+/* ===== إضافات: تصدير CSV + خط سير الرقم + تعارض الأبراج + مدة البقاء ===== */
+var CONFLICT_WINDOW_MS = 60 * 1000;
+
+function csvCell(v) {
+  var s = v === null || v === undefined ? "" : String(v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function towerKeyFor(row, iSite, iA, iO, p) {
+  if (iSite >= 0) { var sv = String(row[iSite] === undefined ? "" : row[iSite]).trim(); if (sv) return sv; }
+  var la = parseFloat(row[iA]), lo = parseFloat(row[iO]);
+  if (isFinite(la) && isFinite(lo)) return la.toFixed(p) + "|" + lo.toFixed(p);
+  return "";
+}
+function towerLabelFor(key) {
+  if (!key) return "";
+  return key.indexOf("|") > 0 ? key.replace("|", ", ") : key;
+}
+function fmtTripStamp(dt) {
+  // Latin digits + LTR isolation so timestamps stay in order inside RTL sentences.
+  if (!dt) return t("trip_no_time");
+  return dt.toLocaleDateString("en-GB", { year: "numeric", month: "2-digit", day: "2-digit" }) + " — " +
+    dt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+}
+
+/* --- 2) خط سير الرقم --- */
+function buildTripModel(number, ctx) {
+  var items = [], order = 0;
+  ctx.data.forEach(function (row) {
+    var n = cleanNum(row[ctx.iN] === undefined ? "" : row[ctx.iN]);
+    if (n !== number) return;
+    var dt = ctx.pr ? recordDateTime(row, ctx.pr, ctx.headers) : null;
+    var tk = towerKeyFor(row, ctx.iSite, ctx.iA, ctx.iO, ctx.p);
+    var la = ctx.iA >= 0 ? parseFloat(row[ctx.iA]) : NaN;
+    var lo = ctx.iO >= 0 ? parseFloat(row[ctx.iO]) : NaN;
+    var kind = "";
+    if (ctx.ti >= 0 && ctx.typeMap) kind = ctx.typeMap[String(row[ctx.ti] === undefined ? "" : row[ctx.ti]).trim()] || "";
+    items.push({ row: row, dt: dt, ts: dt ? dt.getTime() : Infinity, tower: tk, lat: isFinite(la) ? la : null, lon: isFinite(lo) ? lo : null, kind: kind, order: order++ });
+  });
+  items.sort(function (a, b) { if (a.ts !== b.ts) return a.ts - b.ts; return a.order - b.order; });
+
+  var runs = [], cur = null;
+  items.forEach(function (it) {
+    if (!it.dt || !it.tower) { cur = null; return; }
+    if (cur && cur.tower === it.tower) { cur.end = it.ts; cur.count++; }
+    else { cur = { tower: it.tower, start: it.ts, end: it.ts, count: 1 }; runs.push(cur); }
+  });
+  var byTower = {}, dwell = [];
+  runs.forEach(function (r, idx) {
+    var d = byTower[r.tower] || (byTower[r.tower] = { tower: r.tower, ms: 0, visits: 0, open: false });
+    d.ms += Math.max(0, r.end - r.start);
+    d.visits++;
+    d.open = (idx === runs.length - 1);
+  });
+  Object.keys(byTower).forEach(function (k) { dwell.push(byTower[k]); });
+  dwell.sort(function (a, b) { return b.ms - a.ms; });
+
+  var towers = {}, withTime = [];
+  items.forEach(function (it) { if (it.tower) towers[it.tower] = 1; if (it.dt) withTime.push(it); });
+  return {
+    number: number, items: items, dwell: dwell,
+    towerCount: Object.keys(towers).length,
+    first: withTime.length ? withTime[0].dt : null,
+    last: withTime.length ? withTime[withTime.length - 1].dt : null
+  };
+}
+
+function buildTripPanel(number, ctx) {
+  var model = buildTripModel(number, ctx);
+  var panel = document.createElement("div");
+  panel.className = "tripPanel";
+  panel.setAttribute("data-trip-number", number);
+  var head = document.createElement("div"); head.className = "tripHead"; head.textContent = t("trip_title", { n: number }); panel.appendChild(head);
+  var sum = document.createElement("div"); sum.className = "tripSummary";
+  function addTxt(txt) { sum.appendChild(document.createTextNode(txt)); }
+  function addStamp(d) {
+    var st = document.createElement("span"); st.className = "tripStamp"; st.setAttribute("dir", "ltr");
+    st.textContent = fmtTripStamp(d); sum.appendChild(st);
+  }
+  addTxt(t("trip_count_records", { r: model.items.length }) + " · " + t("trip_count_towers", { t: model.towerCount }) + " · " + t("trip_first") + ": ");
+  addStamp(model.first);
+  addTxt(" · " + t("trip_last") + ": ");
+  addStamp(model.last);
+  panel.appendChild(sum);
+
+  if (model.dwell.length) {
+    var dw = document.createElement("div"); dw.className = "tripDwell";
+    var dh = document.createElement("div"); dh.className = "tripDwellHead"; dh.textContent = t("trip_dwell_head"); dw.appendChild(dh);
+    model.dwell.forEach(function (d) {
+      var r = document.createElement("div"); r.className = "tripDwellRow";
+      var nm = document.createElement("span"); nm.textContent = towerLabelFor(d.tower);
+      var v = document.createElement("b");
+      v.textContent = fmtDuration(d.ms / 1000) + " · " + t("trip_visits", { n: d.visits }) + (d.open ? " · " + t("trip_open") : "");
+      r.appendChild(nm); r.appendChild(v); dw.appendChild(r);
+    });
+    panel.appendChild(dw);
+  }
+
+  model.items.forEach(function (it) {
+    var row = document.createElement("div"); row.className = "tripRow";
+    var main = document.createElement("div"); main.className = "tripRowMain";
+    var when = document.createElement("div"); when.className = "tripWhen"; when.textContent = fmtTripStamp(it.dt);
+    var site = document.createElement("div"); site.className = "tripSite";
+    site.textContent = it.tower ? towerLabelFor(it.tower) : t("trip_no_tower");
+    if (it.lat !== null && it.lon !== null) {
+      var a = document.createElement("a");
+      a.href = "https://www.google.com/maps?q=" + it.lat.toFixed(6) + "," + it.lon.toFixed(6);
+      a.target = "_blank"; a.rel = "noopener"; a.textContent = "↗ " + t("trip_map");
+      site.appendChild(a);
+    }
+    main.appendChild(when); main.appendChild(site);
+    var kind = document.createElement("span"); kind.className = "tripKind";
+    kind.textContent = it.kind === "call" ? t("calls_label") : it.kind === "msg" ? t("messages_label") : t("trip_record");
+    row.appendChild(main); row.appendChild(kind);
+    panel.appendChild(row);
+  });
+  var note = document.createElement("div"); note.className = "tripNote"; note.textContent = t("trip_note");
+  panel.appendChild(note);
+  return panel;
+}
+
+function toggleTripPanel(anchor, number, ctx, toggleEl) {
+  var next = anchor.nextElementSibling;
+  if (next && next.classList && next.classList.contains("tripPanel")) {
+    var isOpen = next.style.display !== "none";
+    next.style.display = isOpen ? "none" : "block";
+    if (toggleEl) toggleEl.textContent = isOpen ? "▾" : "▴";
+    return next;
+  }
+  var panel = buildTripPanel(number, ctx);
+  anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+  if (toggleEl) toggleEl.textContent = "▴";
+  return panel;
+}
+
+/* --- 3) تعارض الأبراج في نفس الدقيقة --- */
+function findTowerConflicts(dataArr, ctx, windowMs) {
+  var buckets = {}, out = [];
+  dataArr.forEach(function (row) {
+    var n = cleanNum(row[ctx.iN] === undefined ? "" : row[ctx.iN]);
+    if (!n) return;
+    var dt = ctx.pr ? recordDateTime(row, ctx.pr, ctx.headers) : null;
+    if (!dt) return;
+    var tk = towerKeyFor(row, ctx.iSite, ctx.iA, ctx.iO, ctx.p);
+    if (!tk) return;
+    var key = n + "|" + Math.floor(dt.getTime() / windowMs);
+    var b = buckets[key] || (buckets[key] = { number: n, ts: dt.getTime(), towers: {}, order: [] });
+    if (!b.towers[tk]) { b.towers[tk] = 1; b.order.push(tk); }
+  });
+  Object.keys(buckets).forEach(function (k) {
+    var b = buckets[k];
+    if (b.order.length < 2) return;
+    out.push({ number: b.number, ts: b.ts, towers: b.order.slice() });
+  });
+  out.sort(function (a, b) { return b.ts - a.ts; });
+  return out;
+}
+
+function mkConflictCard(conflicts, windowMs) {
+  var old = document.getElementById("conflictAlert");
+  if (old) old.remove();
+  if (!conflicts || !conflicts.length) return null;
+  var card = document.createElement("section");
+  card.id = "conflictAlert"; card.className = "card crossAlert";
+  var head = document.createElement("div"); head.className = "crossAlertHead";
+  var ico = document.createElement("div"); ico.className = "crossAlertIcon"; ico.textContent = "⚠";
+  var title = document.createElement("div");
+  var strong = document.createElement("div"); strong.className = "crossAlertTitle"; strong.textContent = t("conflict_title");
+  var sub = document.createElement("div"); sub.className = "crossAlertSub"; sub.textContent = t("conflict_sub", { n: conflicts.length });
+  title.appendChild(strong); title.appendChild(sub);
+  var count = document.createElement("div"); count.className = "crossAlertCount"; count.textContent = conflicts.length;
+  head.appendChild(ico); head.appendChild(title); head.appendChild(count); card.appendChild(head);
+
+  var body = document.createElement("div"); body.id = "conflictBody"; body.style.display = "none"; card.appendChild(body);
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "no-print"; btn.textContent = t("conflict_show");
+  btn.style.cssText = "margin-top:8px;background:transparent;color:#ffc16b;border:1px dashed rgba(255,193,107,.55);border-radius:8px;padding:8px 12px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer";
+  btn.onclick = function () {
+    if (body.getAttribute("data-built") !== "1") {
+      var cols = document.createElement("div"); cols.className = "crossAlertFoot"; cols.textContent = t("conflict_cols"); body.appendChild(cols);
+      conflicts.slice(0, 50).forEach(function (c) {
+        var row = document.createElement("div"); row.className = "crossAlertRow";
+        var num = document.createElement("div"); num.className = "crossAlertNum"; num.textContent = c.number;
+        var meta = document.createElement("div"); meta.className = "crossAlertMeta";
+        var st = document.createElement("span"); st.className = "conflictStamp"; st.setAttribute("dir", "ltr");
+        st.textContent = fmtTripStamp(new Date(c.ts));
+        meta.appendChild(st);
+        meta.appendChild(document.createTextNode(" · " + t("conflict_pair", { a: towerLabelFor(c.towers[0]), b: towerLabelFor(c.towers[1]) })));
+        var tags = document.createElement("div"); tags.className = "crossAlertSources";
+        c.towers.forEach(function (tw) { var tag = document.createElement("span"); tag.textContent = towerLabelFor(tw); tags.appendChild(tag); });
+        row.appendChild(num); row.appendChild(meta); row.appendChild(tags); body.appendChild(row);
+      });
+      var foot = document.createElement("div"); foot.className = "crossAlertFoot";
+      foot.textContent = t("conflict_window") + (conflicts.length > 50 ? " " + t("conflict_more", { n: 50, m: conflicts.length }) : "");
+      body.appendChild(foot);
+      body.setAttribute("data-built", "1");
+    }
+    var open = body.style.display !== "none";
+    body.style.display = open ? "none" : "block";
+    btn.textContent = open ? t("conflict_show") : t("conflict_hide");
+  };
+  card.appendChild(btn);
+  $("out").appendChild(card);
+  return card;
+}
+
+/* --- 1) تصدير CSV --- */
+function buildCSVModel() {
+  if (!lastRun) return null;
+  var lr = lastRun;
+  var extraLabels = Object.keys(lr.extraMaps || {});
+  var numberHeader = [t("col_rank"), t("col_number"), t("col_calls")];
+  if (lr.durIdx >= 0) numberHeader.push(t("extra_duration"));
+  extraLabels.forEach(function (l) { numberHeader.push(l); });
+  var numberRows = (lr.numberKeys || []).map(function (n, i) {
+    var row = [i + 1, n, (lr.callsCounts && lr.callsCounts[n]) || 0];
+    if (lr.durIdx >= 0) row.push(lr.durMap && lr.durMap[n] ? fmtDuration(lr.durMap[n]) : "");
+    extraLabels.forEach(function (l) { row.push((lr.extraMaps[l] && lr.extraMaps[l][n]) || ""); });
+    return row;
+  });
+  var locRows = (lr.locKeys || []).map(function (k, i) {
+    var q = lr.locs[k];
+    var names = Object.keys(q.sites || {}).sort(function (x, y) { return q.sites[y] - q.sites[x]; });
+    return [i + 1, names[0] || towerLabelFor(k), (q.sa / q.c).toFixed(6), (q.so / q.c).toFixed(6), q.c];
+  });
+  return {
+    numberHeader: numberHeader, numberRows: numberRows,
+    locHeader: [t("col_rank"), t("col_site"), t("col_lat"), t("col_lon"), t("col_records")],
+    locRows: locRows
+  };
+}
+function buildCSV() {
+  var m = buildCSVModel();
+  if (!m) return "";
+  var lines = [];
+  lines.push(m.numberHeader.map(csvCell).join(","));
+  m.numberRows.forEach(function (r) { lines.push(r.map(csvCell).join(",")); });
+  lines.push("");
+  lines.push(m.locHeader.map(csvCell).join(","));
+  m.locRows.forEach(function (r) { lines.push(r.map(csvCell).join(",")); });
+  return "\uFEFF" + lines.join("\r\n") + "\r\n";
+}
+function exportCSV() {
+  var note = $("csvNote");
+  if (!lastRun) { if (note) { note.className = "note err"; note.textContent = t("csv_need_run"); } return; }
+  var name = t("csv_filename");
+  try {
+    var csv = buildCSV();
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+    if (note) { note.className = "note ok2"; note.textContent = t("csv_done", { name: name }); }
+  } catch (e) {
+    if (note) { note.className = "note err"; note.textContent = t("csv_fail"); }
+  }
+}
+
+/* ===== v5: heatmap · auto summary · per-day · new numbers · multi-file compare · standalone HTML report ===== */
+
+/* ---- 1) خريطة حرارية للأبراج (canvas محلي، مش خريطة شوارع) ---- */
+function heatColor(t) {
+  t = Math.max(0, Math.min(1, t));
+  var stops = [[43, 108, 176], [46, 196, 182], [255, 209, 102], [255, 94, 58]];
+  var seg = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(seg)), f = seg - i;
+  var a = stops[i], b = stops[i + 1];
+  return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * f) + "," + Math.round(a[1] + (b[1] - a[1]) * f) + "," + Math.round(a[2] + (b[2] - a[2]) * f) + ")";
+}
+function renderHeatmapCard(ctx) {
+  var a = analyze(ctx.data, ctx.iN, ctx.iA, ctx.iO, ctx.iSite, ctx.p);
+  var keys = Object.keys(a.locs);
+  if (!keys.length) return null;
+  var pts = keys.map(function (k) {
+    var q = a.locs[k];
+    var names = Object.keys(q.sites || {}).sort(function (x, y) { return q.sites[y] - q.sites[x]; });
+    return { key: k, la: q.sa / q.c, lo: q.so / q.c, n: q.c, name: names[0] || towerLabelFor(k) };
+  }).sort(function (p1, p2) { return p1.n - p2.n; });
+  var maxN = pts[pts.length - 1].n, minN = pts[0].n;
+
+  var box = mkCard(t("heat_title"));
+  var note = document.createElement("p"); note.className = "note"; note.textContent = t("heat_note");
+  note.style.margin = "0 0 10px"; box.appendChild(note);
+  var cv = document.createElement("canvas");
+  cv.className = "heatCanvas"; cv.width = 760; cv.height = 520;
+  cv.setAttribute("role", "img"); cv.setAttribute("aria-label", t("heat_title"));
+  box.appendChild(cv);
+  var info = document.createElement("div"); info.className = "heatInfo"; info.textContent = t("heat_hint"); box.appendChild(info);
+  var legend = document.createElement("div"); legend.className = "heatLegend"; box.appendChild(legend);
+
+  var W = cv.width, H = cv.height, pad = 46;
+  var las = pts.map(function (p) { return p.la; }), los = pts.map(function (p) { return p.lo; });
+  var minLa = Math.min.apply(null, las), maxLa = Math.max.apply(null, las);
+  var minLo = Math.min.apply(null, los), maxLo = Math.max.apply(null, los);
+  var kx = Math.cos((minLa + maxLa) / 2 * Math.PI / 180) || 1;
+  var spanX = Math.max((maxLo - minLo) * kx, 1e-6), spanY = Math.max(maxLa - minLa, 1e-6);
+  var scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+  var offX = (W - spanX * scale) / 2, offY = (H - spanY * scale) / 2;
+  function px(lo) { return offX + (lo - minLo) * kx * scale; }
+  function py(la) { return H - offY - (la - minLa) * scale; }
+  pts.forEach(function (p) { p.x = px(p.lo); p.y = py(p.la); p.r = 5 + 20 * Math.sqrt(p.n / maxN); });
+  cv._pts = pts;
+
+  var g = cv.getContext("2d");
+  g.fillStyle = "#071322"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(139,171,218,.12)"; g.lineWidth = 1;
+  for (var i = 1; i < 6; i++) {
+    g.beginPath(); g.moveTo(pad + (W - 2 * pad) * i / 6, pad); g.lineTo(pad + (W - 2 * pad) * i / 6, H - pad); g.stroke();
+    g.beginPath(); g.moveTo(pad, pad + (H - 2 * pad) * i / 6); g.lineTo(W - pad, pad + (H - 2 * pad) * i / 6); g.stroke();
+  }
+  g.strokeStyle = "rgba(139,171,218,.3)";
+  g.strokeRect(0.5, 0.5, W - 1, H - 1);
+  pts.forEach(function (p) {
+    var t01 = maxN > minN ? (p.n - minN) / (maxN - minN) : 1;
+    var col = heatColor(t01);
+    var grd = g.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.r * 2.4);
+    grd.addColorStop(0, col); grd.addColorStop(1, "rgba(7,19,34,0)");
+    g.fillStyle = grd; g.beginPath(); g.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2); g.fill();
+    g.fillStyle = col; g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(6,20,15,.85)"; g.lineWidth = 1.5; g.stroke();
+  });
+  var cap = document.createElement("div"); cap.className = "heatAxis";
+  cap.textContent = (LANG === "ar" ? "خط العرض " : "Lat ") + minLa.toFixed(4) + " → " + maxLa.toFixed(4) +
+    (LANG === "ar" ? "  ·  خط الطول " : "  ·  Lon ") + minLo.toFixed(4) + " → " + maxLo.toFixed(4);
+  box.insertBefore(cap, info);
+
+  [minN, Math.round((minN + maxN) / 2), maxN].forEach(function (n) {
+    var d = document.createElement("span"); d.className = "heatLegItem";
+    var dot = document.createElement("i"); dot.className = "heatDot";
+    dot.style.background = heatColor(maxN > minN ? (n - minN) / (maxN - minN) : 1);
+    dot.style.width = dot.style.height = Math.round(8 + 12 * Math.sqrt(n / maxN)) + "px";
+    var lb = document.createElement("b"); lb.textContent = n;
+    d.appendChild(dot); d.appendChild(lb); legend.appendChild(d);
+  });
+  var lg = document.createElement("span"); lg.className = "heatLegNote"; lg.textContent = t("heat_legend"); legend.appendChild(lg);
+
+  function showPoint(p) {
+    info.textContent = "";
+    var t1 = document.createElement("div"); t1.className = "heatInfoName"; t1.textContent = p.name; info.appendChild(t1);
+    var t2 = document.createElement("div"); t2.className = "heatInfoMeta";
+    t2.textContent = t("heat_records", { n: p.n }) + " · " + p.la.toFixed(5) + ", " + p.lo.toFixed(5);
+    info.appendChild(t2);
+    var a2 = document.createElement("a");
+    a2.href = "https://www.google.com/maps?q=" + p.la.toFixed(6) + "," + p.lo.toFixed(6);
+    a2.target = "_blank"; a2.rel = "noopener"; a2.textContent = t("open_maps");
+    info.appendChild(a2);
+  }
+  cv.addEventListener("click", function (ev) {
+    var r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    var x = (ev.clientX - r.left) * (cv.width / r.width);
+    var y = (ev.clientY - r.top) * (cv.height / r.height);
+    var best = null, bestD = 1e9;
+    pts.forEach(function (p) {
+      var d = Math.sqrt((p.x - x) * (p.x - x) + (p.y - y) * (p.y - y));
+      if (d < bestD) { bestD = d; best = p; }
+    });
+    if (best && bestD <= best.r + 12) showPoint(best);
+  });
+  return box;
+}
+
+/* ---- 3) ملخص تلقائي في أول التقرير ---- */
+function renderAutoSummary(ctx) {
+  var card = document.createElement("div");
+  card.className = "card autoSummary";
+  var h = document.createElement("h2"); h.textContent = t("auto_summary_title"); card.appendChild(h);
+  var body = document.createElement("div"); body.className = "autoBody"; card.appendChild(body);
+  function line(label, value) {
+    var row = document.createElement("div"); row.className = "autoLine";
+    var l = document.createElement("span"); l.className = "autoLabel"; l.textContent = label;
+    var v = document.createElement("span"); v.className = "autoValue"; v.textContent = value;
+    row.appendChild(l); row.appendChild(v); body.appendChild(row);
+  }
+  line(t("auto_records"), ctx.total + " · " + t("auto_numbers") + ": " + ctx.unique);
+  var range = t("not_available");
+  if (ctx.dateIdx >= 0) {
+    var ds = ctx.data.map(function (row) { return parseFlexDate(row[ctx.dateIdx]); }).filter(Boolean).sort(function (x, y) { return x - y; });
+    if (ds.length) range = dayKey(ds[0]) + "  →  " + dayKey(ds[ds.length - 1]);
+  }
+  line(t("auto_range"), range);
+  var topN = (ctx.numberKeys || []).slice(0, 5).map(function (n) { return n + " (" + (ctx.counts[n] || 0) + ")"; });
+  line(t("auto_top_numbers"), topN.length ? topN.join(LANG === "ar" ? "، " : ", ") : t("not_available"));
+  var topT = (ctx.locKeys || []).slice(0, 3).map(function (k) {
+    var q = ctx.locs[k];
+    var names = Object.keys(q.sites || {}).sort(function (x, y) { return q.sites[y] - q.sites[x]; });
+    return (names[0] || towerLabelFor(k)) + " (" + q.c + ")";
+  });
+  line(t("auto_top_towers"), topT.length ? topT.join(LANG === "ar" ? "، " : ", ") : t("not_available"));
+  $("out").insertBefore(card, $("out").firstChild);
+  return card;
+}
+
+/* ---- 4) تحليل يومي: أكتر يوم وأكتر ساعة ---- */
+function renderPerDayCard(ctx) {
+  var days = {}, hours = new Array(24), total = 0;
+  for (var i = 0; i < 24; i++) hours[i] = 0;
+  ctx.data.forEach(function (row) {
+    var dt = ctx.pr ? recordDateTime(row, ctx.pr, ctx.headers) : null;
+    if (!dt) return;
+    var k = dayKey(dt);
+    days[k] = (days[k] || 0) + 1;
+    hours[dt.getHours()]++;
+    total++;
+  });
+  if (!total) return null;
+  var dayList = Object.keys(days).map(function (k) { return { k: k, n: days[k] }; }).sort(function (a, b) { return b.n - a.n; });
+  var hourList = hours.map(function (n, h) { return { h: h, n: n }; }).filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+  function hh(h) { return String(h).padStart(2, "0") + ":00"; }
+  var box = mkCard(t("perday_title"));
+  [[t("perday_busiest_day"), dayList[0].k + " (" + dayList[0].n + ")"], [t("perday_busiest_hour"), hh(hourList[0].h) + " — " + hh((hourList[0].h + 1) % 24) + " (" + hourList[0].n + ")"]].forEach(function (pair) {
+    var row = document.createElement("div"); row.className = "item";
+    var l = document.createElement("span"); l.textContent = pair[0];
+    var v = document.createElement("span"); v.className = "cnt"; v.textContent = pair[1];
+    v.style.direction = "ltr"; v.style.unicodeBidi = "isolate";
+    row.appendChild(l); row.appendChild(v); box.appendChild(row);
+  });
+  function block(title, list, label) {
+    var head = document.createElement("div"); head.className = "targetSubHead"; head.textContent = title; box.appendChild(head);
+    list.slice(0, 5).forEach(function (x) {
+      var row = document.createElement("div"); row.className = "item";
+      var l = document.createElement("span"); l.className = "num"; l.textContent = label(x);
+      var v = document.createElement("span"); v.className = "cnt"; v.textContent = x.n;
+      row.appendChild(l); row.appendChild(v); box.appendChild(row);
+    });
+  }
+  block(t("perday_top_days"), dayList, function (x) { return x.k; });
+  block(t("perday_top_hours"), hourList, function (x) { return hh(x.h) + " — " + hh((x.h + 1) % 24); });
+  return box;
+}
+
+/* ---- 5) أرقام جديدة بعد تاريخ ---- */
+function renderNewNumbersCard(ctx) {
+  var box = mkCard(t("new_numbers_title"));
+  var note = document.createElement("p"); note.className = "note"; note.style.margin = "0 0 10px";
+  note.textContent = t("new_numbers_note"); box.appendChild(note);
+  var row = document.createElement("div"); row.className = "row";
+  var inp = document.createElement("input"); inp.type = "date"; inp.id = "newAfterDate";
+  var btn = document.createElement("button"); btn.type = "button"; btn.id = "newAfterBtn"; btn.style.marginTop = "0";
+  btn.textContent = t("new_numbers_btn");
+  row.appendChild(inp); row.appendChild(btn); box.appendChild(row);
+  var out = document.createElement("div"); out.id = "newNumbersOut"; box.appendChild(out);
+
+  var firstSeen = {}, recs = {}, towers = {};
+  ctx.data.forEach(function (r) {
+    var n = cleanNum(r[ctx.iN] === undefined ? "" : r[ctx.iN]);
+    if (!n) return;
+    recs[n] = (recs[n] || 0) + 1;
+    var tk = towerKeyFor(r, ctx.iSite, ctx.iA, ctx.iO, ctx.p);
+    if (tk) { (towers[n] || (towers[n] = {}))[tk] = 1; }
+    var dt = ctx.pr ? recordDateTime(r, ctx.pr, ctx.headers) : null;
+    if (dt && (!firstSeen[n] || dt.getTime() < firstSeen[n].getTime())) firstSeen[n] = dt;
+  });
+  btn.addEventListener("click", function () {
+    out.textContent = "";
+    var v = inp.value;
+    var cut = v ? new Date(v + "T23:59:59.999") : null;   // "after that date" = after the end of the picked day
+    if (!cut || isNaN(cut.getTime())) { out.className = "note err"; out.textContent = t("new_numbers_need_date"); return; }
+    out.className = "";
+    var list = Object.keys(firstSeen).filter(function (n) { return firstSeen[n].getTime() > cut.getTime(); })
+      .sort(function (a, b) { return firstSeen[a] - firstSeen[b]; });
+    if (!list.length) { var none = document.createElement("div"); none.className = "note"; none.textContent = t("new_numbers_none"); out.appendChild(none); return; }
+    var head = document.createElement("div"); head.className = "targetSubHead";
+    head.textContent = t("new_numbers_count", { n: list.length, d: v }); out.appendChild(head);
+    list.forEach(function (n) {
+      var row = document.createElement("div"); row.className = "item";
+      var left = document.createElement("div");
+      var nm = document.createElement("span"); nm.className = "num"; nm.textContent = n; left.appendChild(nm);
+      var meta = document.createElement("div"); meta.className = "extra";
+      meta.textContent = t("new_numbers_first") + ": " + fmtTripStamp(firstSeen[n]) + " · " + t("new_numbers_records", { n: recs[n] }) + " · " + t("new_numbers_towers", { n: Object.keys(towers[n] || {}).length });
+      left.appendChild(meta);
+      var cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = recs[n];
+      row.appendChild(left); row.appendChild(cnt); out.appendChild(row);
+    });
+    var hint = document.createElement("div"); hint.className = "note"; hint.textContent = t("new_numbers_no_time");
+    out.appendChild(hint);
+  });
+  return box;
+}
+
+/* ---- 6) تقرير HTML مستقل ---- */
+function buildReportClone() {
+  var clone = document.body.cloneNode(true);
+  // Keep the report itself only: drop app chrome, forms and anything print already hides.
+  Array.prototype.forEach.call(clone.querySelectorAll(
+    "script, .no-print, #rain, #boot, #lock, #scan, #exportFallback, #appDock, .appHeader, #view-home, .workflow, #toolsBar, #pdfExportCard"
+  ), function (el) { el.remove(); });
+  // The other app views keep their `hidden` attribute but app CSS still lays them out.
+  Array.prototype.forEach.call(clone.querySelectorAll(".appView"), function (el) {
+    if (el.getAttribute("data-view") !== "results") el.remove();
+  });
+  Array.prototype.forEach.call(clone.querySelectorAll(".countup"), function (el) {
+    var fin = el.getAttribute("data-final");
+    if (fin !== null) el.textContent = fin;
+  });
+  return clone;
+}
+function buildStandaloneReport() {
+  var d = document.getElementById("printReportDate");
+  if (d) d.textContent = new Date().toLocaleString(LANG === "ar" ? "ar-EG" : "en-GB");
+  var html = exportReportHTML();
+  var doc = new DOMParser().parseFromString(html, "text/html");
+  var src = Array.prototype.filter.call(document.querySelectorAll("canvas"), function (c) { return c.id !== "rain"; });
+  var dst = doc.querySelectorAll("canvas");
+  for (var i = 0; i < dst.length; i++) {
+    var img = doc.createElement("img");
+    try { img.src = src[i] ? src[i].toDataURL("image/png") : ""; } catch (e) { continue; }
+    if (dst[i].className) img.className = dst[i].className;
+    img.setAttribute("style", (dst[i].getAttribute("style") || "") + ";max-width:100%;height:auto;display:block");
+    img.setAttribute("alt", t("heat_title"));
+    if (dst[i].parentNode) dst[i].parentNode.replaceChild(img, dst[i]);
+  }
+  return "<!doctype html>\n" + doc.documentElement.outerHTML;
+}
+function exportStandaloneHTML() {
+  var note = $("htmlNote");
+  if (!lastRun) { if (note) { note.className = "note err"; note.textContent = t("csv_need_run"); } return; }
+  try {
+    var html = buildStandaloneReport();
+    var name = "Analysis-Suite-Report-" + new Date().toISOString().slice(0, 10) + ".html";
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+    if (note) { note.className = "note ok2"; note.textContent = t("html_done", { name: name }); }
+  } catch (e) {
+    if (note) { note.className = "note err"; note.textContent = t("html_fail"); }
+  }
+}
+
 function fmtDuration(totalSec) {
   totalSec = Math.round(totalSec);
   var h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
@@ -1549,7 +2522,12 @@ function colIdx(ref) { var m = /^([A-Z]+)/i.exec(ref || ""); if (!m) return -1; 
 function txt(el) { return arr(tags(el, "t")).map(function (x) { return x.textContent; }).join(""); }
 function filled(c) { return String(c === undefined ? "" : c).trim() !== ""; }
 function trimGrid(rows) {
-  var g = rows.filter(function (r) { return r && r.some(filled); });
+  // Trim blank rows at the top and bottom only; blank rows in the middle stay,
+  // so a row's position in the grid still matches its row number in the sheet.
+  var g = rows || [], first = -1, last = -1;
+  g.forEach(function (r, i) { if (r && r.some(filled)) { if (first < 0) first = i; last = i; } });
+  if (first < 0) return [];
+  g = g.slice(first, last + 1).map(function (r) { return r || []; });
   var h = 0;
   for (var i = 0; i < g.length; i++) { if (g[i].filter(filled).length >= 2) { h = i; break; } }
   g = g.slice(h);
@@ -1592,6 +2570,198 @@ function parseCSV(t) {
   return trimGrid(rows);
 }
 function addSheet(res, nm, rows) { if (rows.length > 1) { res.SheetNames.push(nm); res.Sheets[nm] = rows; } }
+/* ---- BIFF8 (.xls) reader — OLE2 compound file + workbook records, no libraries ---- */
+function xr16(d, o) { return d[o] | (d[o + 1] << 8); }
+function xr32(d, o) { return (d[o] | (d[o + 1] << 8) | (d[o + 2] << 16) | (d[o + 3] << 24)) >>> 0; }
+function xlsStreams(d) {
+  var ssz = 1 << xr16(d, 30), mssz = 1 << xr16(d, 32);
+  var nfat = xr32(d, 44), dirStart = xr32(d, 48), miniCut = xr32(d, 56);
+  var miniStart = xr32(d, 60), nmini = xr32(d, 64), difatStart = xr32(d, 68);
+  function sect(n) { var o = 512 + n * ssz; return d.subarray(o, Math.min(o + ssz, d.length)); }
+  var difat = [], i;
+  for (i = 0; i < 109; i++) difat.push(xr32(d, 76 + i * 4));
+  var s = difatStart, guard = 0;
+  while (s < 0xFFFFFFFE && guard++ < 4096) {
+    var db = sect(s);
+    for (var k = 0; k * 4 + 4 <= db.length - 4; k++) difat.push(xr32(db, k * 4));
+    s = xr32(db, db.length - 4);
+  }
+  var fat = [];
+  for (i = 0; i < Math.min(nfat, difat.length); i++) {
+    var fs = difat[i];
+    if (fs >= 0xFFFFFFFE) continue;
+    var fb = sect(fs);
+    for (var j = 0; j * 4 + 4 <= fb.length; j++) fat.push(xr32(fb, j * 4));
+  }
+  function chain(st, table) {
+    var out = [], c = st, g = 0;
+    while (c < 0xFFFFFFFE && g++ < 200000) { out.push(c); c = table[c] === undefined ? 0xFFFFFFFE : table[c]; }
+    return out;
+  }
+  function cat(parts, size) {
+    var total = 0, k2;
+    for (k2 = 0; k2 < parts.length; k2++) total += parts[k2].length;
+    var out = new Uint8Array(total), off = 0;
+    for (k2 = 0; k2 < parts.length; k2++) { out.set(parts[k2], off); off += parts[k2].length; }
+    return size ? out.subarray(0, size) : out;
+  }
+  var dir = cat(chain(dirStart, fat).map(sect));
+  var ents = [];
+  for (i = 0; i + 128 <= dir.length; i += 128) {
+    var nlen = xr16(dir, i + 64), type = dir[i + 66];
+    if (type !== 2 && type !== 5) continue;
+    var nm = "";
+    for (var c2 = 0; c2 < Math.max(0, nlen - 2); c2 += 2) nm += String.fromCharCode(xr16(dir, i + c2));
+    ents.push({ name: nm, type: type, start: xr32(dir, i + 116), size: xr32(dir, i + 120) });
+  }
+  var root = null;
+  for (i = 0; i < ents.length; i++) if (ents[i].type === 5) { root = ents[i]; break; }
+  var mini = root ? cat(chain(root.start, fat).map(sect)) : new Uint8Array(0);
+  var mfat = [];
+  if (nmini) {
+    var mb = cat(chain(miniStart, fat).map(sect));
+    for (i = 0; i * 4 + 4 <= mb.length; i++) mfat.push(xr32(mb, i * 4));
+  }
+  var out = {};
+  ents.forEach(function (e) {
+    if (e.type !== 2) return;
+    if (e.size < miniCut) {
+      var parts = chain(e.start, mfat).map(function (n2) { return mini.subarray(n2 * mssz, Math.min((n2 + 1) * mssz, mini.length)); });
+      out[e.name] = cat(parts, e.size);
+    } else {
+      out[e.name] = cat(chain(e.start, fat).map(sect), e.size);
+    }
+  });
+  return out;
+}
+function xlsUniString(b, o, lenBytes) {
+  // XLUnicodeString: [cch u16] [flags u8] [optional cRun/cbExt] [chars]
+  var cch = lenBytes === 1 ? b[o] : xr16(b, o), p = o + (lenBytes === 1 ? 1 : 2);
+  var flags = b[p++], high = flags & 1, ext = flags & 4, rich = flags & 8;
+  var cRun = 0, cbExt = 0;
+  if (rich) { cRun = xr16(b, p); p += 2; }
+  if (ext) { cbExt = xr32(b, p); p += 4; }
+  var s = "";
+  for (var i = 0; i < cch; i++) {
+    if (p + (high ? 1 : 0) >= b.length) break;
+    s += high ? String.fromCharCode(xr16(b, p)) : String.fromCharCode(b[p]);
+    p += high ? 2 : 1;
+  }
+  p += cRun * 4 + cbExt;
+  return { s: s, end: p };
+}
+function xlsSST(chunks) {
+  var total = 0, k;
+  for (k = 0; k < chunks.length; k++) total += chunks[k].length;
+  var b = new Uint8Array(total), off = 0, bounds = {};
+  for (k = 0; k < chunks.length; k++) {
+    if (k) bounds[off] = 1;
+    b.set(chunks[k], off); off += chunks[k].length;
+  }
+  var p = 8, uniq = xr32(b, 4), out = [];
+  for (var n = 0; n < uniq; n++) {
+    if (p + 3 > b.length) break;
+    var cch = xr16(b, p); p += 2;
+    var flags = b[p]; p += 1;
+    var high = flags & 1, ext = flags & 4, rich = flags & 8;
+    var cRun = 0, cbExt = 0;
+    if (rich) { cRun = xr16(b, p); p += 2; }
+    if (ext) { cbExt = xr32(b, p); p += 4; }
+    var s = "";
+    for (var i = 0; i < cch; i++) {
+      if (bounds[p]) { flags = b[p]; p += 1; high = flags & 1; }
+      if (p + (high ? 1 : 0) >= b.length) break;
+      s += high ? String.fromCharCode(xr16(b, p)) : String.fromCharCode(b[p]);
+      p += high ? 2 : 1;
+    }
+    p += cRun * 4 + cbExt;
+    out.push(s);
+  }
+  return out;
+}
+function xlsRk(rk) {
+  var n;
+  if (rk & 0x02) { n = (rk | 0) >> 2; }
+  else {
+    var ab = new ArrayBuffer(8), dv = new DataView(ab);
+    dv.setUint32(0, rk & 0xFFFFFFFC); dv.setUint32(4, 0);
+    n = dv.getFloat64(0);
+  }
+  return (rk & 0x01) ? n / 100 : n;
+}
+function parseXls(buf) {
+  var d = new Uint8Array(buf), streams = xlsStreams(d);
+  var wb = streams["Workbook"] || streams["Book"];
+  if (!wb) throw 2;
+  var recs = [], i = 0;
+  while (i + 4 <= wb.length) {
+    var t = xr16(wb, i), l = xr16(wb, i + 2);
+    recs.push({ t: t, p: i + 4, l: l });
+    i += 4 + l;
+  }
+  var names = [], sstChunks = [], r;
+  for (i = 0; i < recs.length; i++) {
+    r = recs[i];
+    if (r.t === 0x0085) { var st = xlsUniString(wb, r.p + 6, 1); names.push(st.s); }
+    else if (r.t === 0x00FC) {
+      sstChunks.push(wb.subarray(r.p, r.p + r.l));
+      var j = i + 1;
+      while (j < recs.length && recs[j].t === 0x003C) { sstChunks.push(wb.subarray(recs[j].p, recs[j].p + recs[j].l)); j++; }
+      i = j - 1;
+    }
+  }
+  var sst = sstChunks.length ? xlsSST(sstChunks) : [];
+  var grids = [], cur = null, lastF = null;
+  for (i = 0; i < recs.length; i++) {
+    r = recs[i];
+    var p = r.p, row, col;
+    if (r.t === 0x0809) { // BOF
+      var dt = r.l >= 4 ? xr16(wb, p + 2) : 0;
+      if (dt === 0x0010) { cur = {}; grids.push(cur); }
+      continue;
+    }
+    if (!cur) continue;
+    if (r.t === 0x000A) { cur = null; continue; }
+    if (r.t === 0x00FD) { row = xr16(wb, p); col = xr16(wb, p + 2); var isst = xr32(wb, p + 6); (cur[row] || (cur[row] = {}))[col] = sst[isst] === undefined ? "" : sst[isst]; }
+    else if (r.t === 0x0204 || r.t === 0x00D6) { row = xr16(wb, p); col = xr16(wb, p + 2); (cur[row] || (cur[row] = {}))[col] = xlsUniString(wb, p + 6, 2).s; }
+    else if (r.t === 0x0203) { row = xr16(wb, p); col = xr16(wb, p + 2); var ab2 = new ArrayBuffer(8), dv2 = new DataView(ab2); for (var q = 0; q < 8; q++) dv2.setUint8(q, wb[p + 6 + q]); (cur[row] || (cur[row] = {}))[col] = dv2.getFloat64(0); }
+    else if (r.t === 0x027E) { row = xr16(wb, p); col = xr16(wb, p + 2); (cur[row] || (cur[row] = {}))[col] = xlsRk(xr32(wb, p + 6)); }
+    else if (r.t === 0x00BD) {
+      row = xr16(wb, p); var c0 = xr16(wb, p + 2), c1 = xr16(wb, p + r.l - 2);
+      for (var c = c0; c <= c1; c++) { var o2 = p + 4 + (c - c0) * 6; (cur[row] || (cur[row] = {}))[c] = xlsRk(xr32(wb, o2 + 2)); }
+    }
+    else if (r.t === 0x0006) {
+      row = xr16(wb, p); col = xr16(wb, p + 2);
+      var b6 = wb[p + 6], b8 = wb[p + 8], b12 = wb[p + 12], b13 = wb[p + 13];
+      if (b6 === 0 && b12 === 0xFF && b13 === 0xFF) { (cur[row] || (cur[row] = {}))[col] = ""; lastF = { row: row, col: col }; }
+      else if (b6 === 1) { (cur[row] || (cur[row] = {}))[col] = b8 ? 1 : 0; lastF = null; }
+      else if (b6 === 2) { (cur[row] || (cur[row] = {}))[col] = ""; lastF = null; }
+      else { var ab3 = new ArrayBuffer(8), dv3 = new DataView(ab3); for (var q2 = 0; q2 < 8; q2++) dv3.setUint8(q2, wb[p + 6 + q2]); (cur[row] || (cur[row] = {}))[col] = dv3.getFloat64(0); lastF = null; }
+    }
+    else if (r.t === 0x0207 && lastF) { (cur[lastF.row] || (cur[lastF.row] = {}))[lastF.col] = xlsUniString(wb, p, 2).s; lastF = null; }
+  }
+  var res = { SheetNames: [], Sheets: {} };
+  for (var gi = 0; gi < grids.length; gi++) {
+    var g = grids[gi], maxR = -1, maxC = -1;
+    Object.keys(g).forEach(function (rk2) {
+      var ri = +rk2;
+      if (ri > maxR) maxR = ri;
+      Object.keys(g[rk2]).forEach(function (ck) { var ci = +ck; if (ci > maxC) maxC = ci; });
+    });
+    var out = [];
+    for (var ri2 = 0; ri2 <= maxR; ri2++) {
+      var line = [];
+      for (var ci2 = 0; ci2 <= maxC; ci2++) {
+        var v = g[ri2] ? g[ri2][ci2] : undefined;
+        line.push(v === undefined ? "" : v);
+      }
+      out.push(line);
+    }
+    addSheet(res, names[gi] || ("Sheet " + (gi + 1)), trimGrid(out));
+  }
+  return res;
+}
+
 async function parseAny(f) {
   var buf = await f.arrayBuffer(), h = new Uint8Array(buf.slice(0, 8)), res = { SheetNames: [], Sheets: {} };
   if (h[0] === 0x50 && h[1] === 0x4b) {
@@ -1604,7 +2774,12 @@ async function parseAny(f) {
       var p = rel[e.getAttributeNS(RN, "id") || e.getAttribute("r:id")];
       if (p && fl[p]) addSheet(res, e.getAttribute("name"), sheetRows(fl[p], ss));
     });
-  } else if (h[0] === 0xD0 && h[1] === 0xCF) throw 2;
+  } else if (h[0] === 0xD0 && h[1] === 0xCF) {
+    // .xls (BIFF8): OLE2 container, read locally with the built-in reader.
+    var xls = parseXls(buf);
+    if (xls && xls.SheetNames.length) return xls;
+    throw 2;
+  }
   else {
     var s;
     try { s = new TextDecoder("utf-8", { fatal: true }).decode(buf); } catch (e) { s = new TextDecoder("windows-1256").decode(buf); }
@@ -1949,16 +3124,44 @@ async function parseAny(f) {
  }
  function renderCrossAlerts(matches){
   var out=$('out');if(!out)return;var old=$('crossSheetAlerts');if(old)old.remove();
-  // No alert card, empty-state message, or sound unless an actual cross-sheet duplicate exists.
+  // Collapsed by default: a short notice, details only when the user asks for them.
   if(!matches || matches.length===0)return;
   var card=document.createElement('section');card.id='crossSheetAlerts';card.className='card crossAlert';
-  var head=document.createElement('div');head.className='crossAlertHead';var ico=document.createElement('div');ico.className='crossAlertIcon';ico.textContent='⚠';
-  var title=document.createElement('div');var strong=document.createElement('div');strong.className='crossAlertTitle';strong.textContent='تنبيهات الأرقام المتكررة بين الشيتات';var sub=document.createElement('div');sub.className='crossAlertSub';sub.textContent='مطابقة بين الملفات المحفوظة — المكالمات فقط، بدون رسائل';title.appendChild(strong);title.appendChild(sub);
-  var count=document.createElement('div');count.className='crossAlertCount';count.textContent=matches.length;head.appendChild(ico);head.appendChild(title);head.appendChild(count);card.appendChild(head);
-  matches.slice(0,40).forEach(function(m){var row=document.createElement('div');row.className='crossAlertRow';var num=document.createElement('div');num.className='crossAlertNum';num.textContent=m.number;var meta=document.createElement('div');meta.className='crossAlertMeta';var sourceIds={};var roles={target:0,other:0,calls:0};m.sources.forEach(function(x){sourceIds[x.id]=1;roles.target+=x.detail.target;roles.other+=x.detail.other;roles.calls+=x.detail.calls;});meta.textContent=Object.keys(sourceIds).length+' شيتات مختلفة · '+roles.calls+' ظهور مكالمة (هدف: '+roles.target+'، طرف آخر: '+roles.other+')';var tags=document.createElement('div');tags.className='crossAlertSources';m.sources.forEach(function(x){var tag=document.createElement('span');tag.textContent=x.source;tags.appendChild(tag);});row.appendChild(num);row.appendChild(meta);row.appendChild(tags);card.appendChild(row);});if(matches.length>40){var more=document.createElement('div');more.className='crossAlertFoot';more.textContent='تم عرض أول 40 رقم من أصل '+matches.length+' رقم متكرر.';card.appendChild(more);}
-  out.insertBefore(card,out.firstChild);if(window.saPlaySuiteSound)window.saPlaySuiteSound('alert');
- }
- function refreshCrossAlerts(){getAll().then(scanCrossSheet).catch(showError);}
+  var head=document.createElement('div');head.className='crossAlertHead';
+  var ico=document.createElement('div');ico.className='crossAlertIcon';ico.textContent='⚠';
+  var title=document.createElement('div');
+  var strong=document.createElement('div');strong.className='crossAlertTitle';strong.textContent='فيه أرقام متكررة في شيتات قديمة';
+  var sub=document.createElement('div');sub.className='crossAlertSub';sub.textContent=matches.length+' رقم ظهر في أكتر من شيت محفوظ. اضغط على الزرار تشوف كل رقم في أنهي شيت.';
+  title.appendChild(strong);title.appendChild(sub);
+  var count=document.createElement('div');count.className='crossAlertCount';count.textContent=matches.length;
+  head.appendChild(ico);head.appendChild(title);head.appendChild(count);card.appendChild(head);
+  var body=document.createElement('div');body.style.display='none';card.appendChild(body);
+  var btn=document.createElement('button');btn.type='button';btn.className='no-print';btn.textContent='اعرض التفاصيل';
+  btn.style.cssText='margin-top:8px;background:transparent;color:#ffc16b;border:1px dashed rgba(255,193,107,.55);border-radius:8px;padding:8px 12px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer';
+  btn.onclick=function(){
+    if(body.dataset.built!=='1'){
+      matches.slice(0,40).forEach(function(m){
+        var row=document.createElement('div');row.className='crossAlertRow';
+        var num=document.createElement('div');num.className='crossAlertNum';num.textContent=m.number;
+        var meta=document.createElement('div');meta.className='crossAlertMeta';
+        var sourceIds={};var roles={target:0,other:0,calls:0};
+        m.sources.forEach(function(x){sourceIds[x.id]=1;roles.target+=x.detail.target;roles.other+=x.detail.other;roles.calls+=x.detail.calls;});
+        meta.textContent=Object.keys(sourceIds).length+' شيتات مختلفة · '+roles.calls+' ظهور مكالمة (هدف: '+roles.target+'، طرف آخر: '+roles.other+')';
+        var tags=document.createElement('div');tags.className='crossAlertSources';
+        m.sources.forEach(function(x){var tag=document.createElement('span');tag.textContent=x.source;tags.appendChild(tag);});
+        row.appendChild(num);row.appendChild(meta);row.appendChild(tags);body.appendChild(row);
+      });
+      if(matches.length>40){var more=document.createElement('div');more.className='crossAlertFoot';more.textContent='تم عرض أول 40 رقم من أصل '+matches.length+' رقم متكرر.';body.appendChild(more);}
+      body.dataset.built='1';
+    }
+    var isOpen=body.style.display!=='none';
+    body.style.display=isOpen?'none':'block';
+    btn.textContent=isOpen?'اعرض التفاصيل':'اخفي التفاصيل';
+  };
+  card.appendChild(btn);
+  out.insertBefore(card,out.firstChild);
+}
+function refreshCrossAlerts(){getAll().then(scanCrossSheet).catch(showError);}
  document.addEventListener('analysisRendered',function(){saveCurrent().then(function(){render();refreshCrossAlerts();}).catch(showError);});
  var refresh=$('historyRefresh');if(refresh)refresh.addEventListener('click',render);
  var historySearch=$('historySearch');if(historySearch){historySearch.addEventListener('input',render);historySearch.addEventListener('search',render);}
