@@ -564,10 +564,17 @@ body.locked .appDock{display:none}#view-results #out:not(.hide){display:flex}
 .twCnt{font-family:var(--font-mono);font-weight:800;color:#ffd166;text-align:center}
 .twRow{padding:10px 0;border-bottom:1px dashed rgba(139,171,218,.12)}
 .twRow:last-child{border-bottom:0}
-.twStrip{display:flex;align-items:flex-end;gap:2px;height:30px;margin:4px 0 6px}
-.twCell{flex:1;border-radius:2px;background:rgba(139,171,218,.18);min-height:2px;display:block}
+.twStrip{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:48px;margin:6px 0 0}
+.twCell{border-radius:3px;background:rgba(139,171,218,.16);min-height:3px;display:block;align-self:end}
+.twCell.on{box-shadow:0 0 6px rgba(255,180,90,.18)}
+.twScale{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:4px;font-size:.66rem;color:#8aa3bd}
+.twScale span{font-family:var(--font-mono);white-space:nowrap}
+.twGaps{margin-top:8px;font-size:.75rem;color:#9fb6d0;line-height:1.7}
+.twGapsLabel{color:#ffd166;font-weight:700;margin-inline-end:6px}
+.twGapItem{font-family:var(--font-mono);color:#eafcff;unicode-bidi:isolate;white-space:nowrap}
+.twGapsNone{color:#7f97b0}
 .twPeak{font-size:.74rem;color:#9fb6d0;line-height:1.6}
-.twPeak b{color:#dff6ff;font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.twPeak b{color:#dff6ff;font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;margin:0 1px}
 .twAct{color:#7f97b0;white-space:nowrap}
 @media(max-width:560px){.twHead,.twTop{grid-template-columns:1fr 108px 50px}.twWin{font-size:.72rem}}
 .cmpChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -786,6 +793,12 @@ var I18N = {
     tw_active_hours: "{n}/24 hours active",
     tw_summary: "{t} towers · {full} active around the clock",
     tw_win_aria: "Capture window {a} to {b}",
+    tw_am: "a", tw_pm: "p",
+    tw_scale_hint: "Each block is one hour; a taller block means more records.",
+    tw_gap_label: "Empty:",
+    tw_gap_none: "no empty stretch inside the window",
+    tw_gap: "empty from {a} to {b}",
+    tw_gap_more: "+{n} more",
     perday_title: "📅 Day-by-day analysis",
     perday_busiest_day: "Busiest day",
     perday_busiest_hour: "Busiest hour",
@@ -902,6 +915,12 @@ var I18N = {
     tw_active_hours: "ساعات فيها نشاط: {n}/24",
     tw_summary: "{t} برج · {full} منهم شغالين اليوم كله",
     tw_win_aria: "فترة الالتقاط من {a} لـ {b}",
+    tw_am: "ص", tw_pm: "م",
+    tw_scale_hint: "كل مربع = ساعة، والمربع الأطول معناه سجلات أكتر.",
+    tw_gap_label: "فاضي:",
+    tw_gap_none: "مفيش فترات فاضية جوه الفترة",
+    tw_gap: "من {a} لـ {b}",
+    tw_gap_more: "و{n} غيرها",
     perday_title: "📅 تحليل يومي",
     perday_busiest_day: "أكتر يوم",
     perday_busiest_hour: "أكتر ساعة",
@@ -2284,6 +2303,13 @@ function renderHeatmapCard(ctx) {
 /* ---- 4) تحليل يومي: أكتر يوم وأكتر ساعة ---- */
 
 /* ---- 6) نافذة التقاط كل برج: من ساعة كام لساعة كام ---- */
+
+function hourLabel(h) {
+  var v = ((h % 24) + 24) % 24;
+  var suffix = v < 12 ? t("tw_am") : t("tw_pm");
+  var h12 = v % 12; if (h12 === 0) h12 = 12;
+  return h12 + suffix;
+}
 function renderTowerWindowCard(ctx) {
   var map = {}, order = [];
   ctx.data.forEach(function (row) {
@@ -2312,7 +2338,7 @@ function renderTowerWindowCard(ctx) {
 
   var box = mkCard(t("tw_title"));
   var note = document.createElement("p"); note.className = "note"; note.style.margin = "0 0 10px";
-  note.textContent = t("tw_note"); box.appendChild(note);
+  note.textContent = t("tw_note") + " " + t("tw_scale_hint"); box.appendChild(note);
   var full = order.filter(function (e) { return e.from === 0 && e.to === 23; }).length;
   var sum = document.createElement("div"); sum.className = "note"; sum.style.margin = "0 0 8px";
   sum.textContent = t("tw_summary", { t: order.length, full: full }); box.appendChild(sum);
@@ -2336,18 +2362,55 @@ function renderTowerWindowCard(ctx) {
     row.appendChild(top);
 
     var strip = document.createElement("div"); strip.className = "twStrip";
+    strip.setAttribute("dir", "ltr");
     strip.setAttribute("role", "img");
     strip.setAttribute("aria-label", t("tw_win_aria", { a: hh(e.from), b: winEnd(e) }));
     for (var h = 0; h < 24; h++) {
       var cell = document.createElement("span"); cell.className = "twCell";
       var c = e.hours[h];
-      cell.style.height = c > 0 ? (18 + 12 * (c / maxHour)) + "%" : "6%";
-      if (c > 0) cell.style.background = heatColor(Math.sqrt(c / maxHour));
+      cell.style.height = c > 0 ? (34 + 66 * (c / maxHour)) + "%" : "10%";
+      if (c > 0) { cell.style.background = heatColor(Math.sqrt(c / maxHour)); cell.classList.add("on"); }
       cell.title = hh(h) + " — " + c;
       cell.setAttribute("data-h", h); cell.setAttribute("data-n", c);
       strip.appendChild(cell);
     }
     row.appendChild(strip);
+
+    // سلم الساعات: كل 3 ساعات، عشان كل مربع يبقى ليه معنى
+    var scale = document.createElement("div"); scale.className = "twScale"; scale.setAttribute("dir", "ltr");
+    [0, 3, 6, 9, 12, 15, 18, 21].forEach(function (h) {
+      var lab = document.createElement("span"); lab.setAttribute("dir", "ltr");
+      lab.textContent = hourLabel(h); scale.appendChild(lab);
+    });
+    row.appendChild(scale);
+
+    // الفترات الفاضية بالكلام
+    var gaps = [];
+    var runStart = -1;
+    for (var g = e.from; g <= e.to; g++) {
+      if (e.hours[g] === 0) { if (runStart < 0) runStart = g; }
+      else if (runStart >= 0) { gaps.push([runStart, g]); runStart = -1; }
+    }
+    if (runStart >= 0) gaps.push([runStart, e.to + 1]);
+    var gapBox = document.createElement("div"); gapBox.className = "twGaps";
+    gapBox.setAttribute("data-gaps", gaps.length);
+    var gl = document.createElement("span"); gl.className = "twGapsLabel"; gl.textContent = t("tw_gap_label");
+    gapBox.appendChild(gl);
+    if (!gaps.length) {
+      var ok = document.createElement("span"); ok.className = "twGapsNone"; ok.textContent = t("tw_gap_none"); gapBox.appendChild(ok);
+    } else {
+      gaps.slice(0, 3).forEach(function (gp, i) {
+        if (i) gapBox.appendChild(document.createTextNode(" · "));
+        var sp = document.createElement("span"); sp.className = "twGapItem";
+        sp.textContent = t("tw_gap", { a: hourLabel(gp[0]), b: hourLabel(gp[1]) });
+        gapBox.appendChild(sp);
+      });
+      if (gaps.length > 3) {
+        var more = document.createElement("span"); more.className = "twGapsNone";
+        more.textContent = " · " + t("tw_gap_more", { n: gaps.length - 3 }); gapBox.appendChild(more);
+      }
+    }
+    row.appendChild(gapBox);
 
     var peaks = e.hours.map(function (c, h) { return { h: h, c: c }; })
       .filter(function (x) { return x.c > 0; })
@@ -2356,8 +2419,8 @@ function renderTowerWindowCard(ctx) {
     pk.appendChild(document.createTextNode(t("tw_peak") + " "));
     peaks.forEach(function (x, i) {
       if (i) pk.appendChild(document.createTextNode(" · "));
-      var bl = document.createElement("b"); bl.className = "twPk";
-      bl.textContent = hh(x.h) + " (" + x.c + ")"; pk.appendChild(bl);
+      var bl = document.createElement("b"); bl.className = "twPk"; bl.setAttribute("dir", "ltr");
+      bl.textContent = hourLabel(x.h) + " (" + x.c + ")"; pk.appendChild(bl);
     });
     var act = document.createElement("span"); act.className = "twAct";
     act.textContent = "  ·  " + t("tw_active_hours", { n: e.active }); pk.appendChild(act);
