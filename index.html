@@ -556,6 +556,21 @@ body.locked .appDock{display:none}#view-results #out:not(.hide){display:flex}
 .leaflet-container{background:#0b1a2a;font-family:inherit}
 .mapPop{font-family:inherit;font-size:12px;line-height:1.6;color:#12212f}
 .mapPopName{font-weight:800}
+.top5Row{align-items:flex-start}
+.top5Row>.cnt{align-self:flex-start;margin-top:2px}
+.top5Left{display:flex;flex-direction:column;gap:4px;min-width:0}
+.top5Hour{color:#dff6ff;font-family:var(--font-mono);unicode-bidi:isolate;white-space:nowrap}
+.nameInp{margin-top:6px;width:100%;max-width:240px;background:rgba(10,22,38,.9);border:1px dashed rgba(113,229,212,.35);border-radius:8px;padding:7px 10px;color:#eafcff;font-family:inherit;font-size:.8rem}
+.nameInp::placeholder{color:#7f97b0}
+.lblForm{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:6px}
+.lblForm input{background:rgba(10,22,38,.9);border:1px solid rgba(139,171,218,.28);border-radius:8px;padding:8px 10px;color:#eafcff;font-family:inherit;font-size:.85rem}
+.lblForm button{width:auto;padding:8px 14px}
+.lblRow{align-items:center}
+.lblLeft{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.lblName{font-weight:800;color:#8eece3}
+.lblDel{width:auto;min-height:0;padding:2px 8px;background:transparent;border:1px solid rgba(255,120,120,.35);color:#ff9b9b;border-radius:6px;font-size:.8rem;cursor:pointer}
+.lblIo{width:auto;padding:8px 12px;background:transparent;color:#8eece3;border:1px dashed rgba(113,229,212,.42);border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;margin-inline-end:8px}
+@media(max-width:560px){.lblForm{grid-template-columns:1fr}.nameInp{max-width:100%}}
 .twHead,.twTop{display:grid;grid-template-columns:1fr 122px 62px;gap:10px;align-items:center}
 .twHead{font-size:.72rem;color:#8aa3bd;margin:6px 0 8px;border-bottom:1px solid rgba(139,171,218,.16);padding-bottom:6px}
 .twTop{margin-bottom:6px}
@@ -784,6 +799,25 @@ var I18N = {
     real_map_note: "Loaded from OpenStreetMap over the internet. If there is no connection, use the offline map above.",
     real_map_loading: "Loading the map…",
     real_map_offline: "No internet, or the map did not load — the offline map above still works.",
+    top5_title: "🏆 Top 5 numbers",
+    top5_note: "The five numbers with the most records, each with the tower it shows up on most and its busiest hours.",
+    top5_tower: "Top tower:",
+    top5_hours: "Busiest hours:",
+    top5_name_ph: "Type a name for this number",
+    labels_title: "🏷️ Number names",
+    labels_note: "Type a name for any number and it stays attached to it, shown beside the number in every card. Names are saved in this browser on this device - export them to move them to another device.",
+    labels_num_ph: "Number",
+    labels_name_ph: "Name",
+    labels_save: "Save name",
+    labels_none: "No saved names yet.",
+    labels_del: "Remove",
+    labels_saved: "Saved.",
+    labels_bad: "Type a number and a name.",
+    labels_export: "⬇ Export names",
+    labels_import: "⬆ Import",
+    labels_imported: "Added {n} names.",
+    labels_import_fail: "Couldn't read that file.",
+    labels_storage_off: "This browser won't let me save - the name works until the page is closed.",
     tw_title: "⏱️ Each tower's capture window",
     tw_note: "The window is the first and last hour that tower recorded activity in. The strip below shows the busy hours in between.",
     tw_col_tower: "Tower",
@@ -906,6 +940,25 @@ var I18N = {
     real_map_note: "بتتحميل من OpenStreetMap عن طريق الإنترنت. لو مفيش نت استخدم الخريطة المحلية اللي فوق.",
     real_map_loading: "بيحمّل الخريطة…",
     real_map_offline: "مفيش إنترنت أو الخريطة مش راضية تفتح — الخريطة المحلية اللي فوق شغالة.",
+    top5_title: "🏆 أكتر 5 أرقام",
+    top5_note: "أكتر خمس أرقام بعدد السجلات، ومع كل رقم البرج اللي بيظهر عليه أكتر، وأكتر ساعاته.",
+    top5_tower: "أكتر برج:",
+    top5_hours: "أكتر ساعاته:",
+    top5_name_ph: "اكتب اسم للرقم ده",
+    labels_title: "🏷️ أسماء الأرقام",
+    labels_note: "اكتب اسم لأي رقم وهيفضل مربوط بيه، ويظهر جنبه في كل الكروت. الأسماء بتتحفظ في المتصفح على الجهاز ده — تقدر تصدّرها وتستوردها على جهاز تاني.",
+    labels_num_ph: "الرقم",
+    labels_name_ph: "الاسم",
+    labels_save: "حفظ الاسم",
+    labels_none: "مفيش أسماء محفوظة لسه.",
+    labels_del: "مسح",
+    labels_saved: "اتحفظ.",
+    labels_bad: "اكتب رقم واسم.",
+    labels_export: "⬇ تصدير الأسماء",
+    labels_import: "⬆ استيراد",
+    labels_imported: "اتضاف {n} اسم.",
+    labels_import_fail: "الملف مش مفهوم.",
+    labels_storage_off: "المتصفح مش بيسمح بالحفظ — الاسم هيفضل شغال لحد ما تقفل الصفحة.",
     tw_title: "⏱️ فترة الالتقاط لكل برج",
     tw_note: "الفترة هي أول وآخر ساعة اتسجّل فيها نشاط على البرج، والشريط اللي تحت بيوضح الساعات المشغولة بينهم.",
     tw_col_tower: "البرج",
@@ -1770,7 +1823,7 @@ function runAnalysis() {
   function appendNumber(n, i) {
     var d = document.createElement("div"); d.className = "item numRow";
     var left = document.createElement("div");
-    var s1 = document.createElement("span"); s1.className = "num"; s1.textContent = (i + 1) + ". " + n; left.appendChild(s1);
+    var s1 = document.createElement("span"); s1.className = "num"; s1.textContent = (i + 1) + ". " + n; s1.setAttribute("data-num", n); s1.setAttribute("data-pre", (i + 1) + ". "); left.appendChild(s1);
     var tg = document.createElement("span"); tg.className = "tripToggle"; tg.textContent = "\u25be"; tg.title = t("trip_toggle"); left.appendChild(tg);
     Object.keys(extraMaps).forEach(function (label) { var v = extraMaps[label][n]; if (v) { var ex = document.createElement("div"); ex.className = "extra"; ex.textContent = label + ": " + v; left.appendChild(ex); } });
     var duration = durMap[n] || 0;
@@ -1819,6 +1872,9 @@ function runAnalysis() {
 
   renderHeatmapCard({ data: data, iN: iN, iA: iA, iO: iO, iSite: iSite, p: p });
   renderTowerWindowCard({ data: data, iN: iN, iA: iA, iO: iO, iSite: iSite, p: p, pr: pr, headers: curHeaders });
+  renderTopNumbersCard({ data: data, iN: iN, iA: iA, iO: iO, iSite: iSite, p: p, pr: pr, headers: curHeaders });
+  renderLabelsCard();
+  applyNumLabels();
 
   // Busiest tower in a time window (night after midnight, morning after 10).
   function towerKeyOf(row) { return towerKeyFor(row, iSite, iA, iO, p); }
@@ -2051,7 +2107,7 @@ function mkConflictCard(conflicts, windowMs) {
       var cols = document.createElement("div"); cols.className = "crossAlertFoot"; cols.textContent = t("conflict_cols"); body.appendChild(cols);
       conflicts.slice(0, 50).forEach(function (c) {
         var row = document.createElement("div"); row.className = "crossAlertRow";
-        var num = document.createElement("div"); num.className = "crossAlertNum"; num.textContent = c.number;
+        var num = document.createElement("div"); num.className = "crossAlertNum"; num.textContent = c.number; num.setAttribute("data-num", c.number);
         var meta = document.createElement("div"); meta.className = "crossAlertMeta";
         var st = document.createElement("span"); st.className = "conflictStamp"; st.setAttribute("dir", "ltr");
         st.textContent = fmtTripStamp(new Date(c.ts));
@@ -2065,6 +2121,7 @@ function mkConflictCard(conflicts, windowMs) {
       foot.textContent = t("conflict_window") + (conflicts.length > 50 ? " " + t("conflict_more", { n: 50, m: conflicts.length }) : "");
       body.appendChild(foot);
       body.setAttribute("data-built", "1");
+      applyNumLabels();
     }
     var open = body.style.display !== "none";
     body.style.display = open ? "none" : "block";
@@ -2566,6 +2623,180 @@ function exportStandaloneHTML() {
   } catch (e) {
     if (note) { note.className = "note err"; note.textContent = t("html_fail"); }
   }
+}
+
+/* ---- 7) أسماء الأرقام: اسم بيفضل مربوط بالرقم ويظهر جنبه في كل الكروت ---- */
+var NUM_LABELS_KEY = "sa_num_labels";
+var NUM_LABELS = null;
+function loadNumLabels() {
+  if (NUM_LABELS) return NUM_LABELS;
+  var o = {};
+  try { var raw = localStorage.getItem(NUM_LABELS_KEY); if (raw) o = JSON.parse(raw) || {}; } catch (e) { o = o || {}; }
+  NUM_LABELS = o;
+  return NUM_LABELS;
+}
+function saveNumLabels(o) {
+  NUM_LABELS = o;
+  try { localStorage.setItem(NUM_LABELS_KEY, JSON.stringify(o)); return true; } catch (e) { return false; }
+}
+function setNumLabel(num, name) {
+  var o = loadNumLabels(), k = cleanNum(num);
+  if (!k) return false;
+  if (name && String(name).trim()) o[k] = String(name).trim(); else delete o[k];
+  return saveNumLabels(o);
+}
+function numLabelOf(num) { return loadNumLabels()[cleanNum(num)] || ""; }
+function applyNumLabels() {
+  var L = loadNumLabels();
+  Array.prototype.forEach.call(document.querySelectorAll("#out [data-num], #lblList [data-num]"), function (el) {
+    var n = el.getAttribute("data-num"), pre = el.getAttribute("data-pre") || "", nm = L[cleanNum(n)];
+    el.textContent = pre + (nm ? nm + " · " + n : n);
+  });
+}
+
+/* ---- 8) أكتر 5 أرقام ---- */
+function renderTopNumbersCard(ctx) {
+  var counts = {}, towerC = {}, hours = {};
+  ctx.data.forEach(function (row) {
+    // الأرقام بس: بعض الصفوف في الشيت بيبقى فيها نص (اسم شبكة أو ملاحظة) في نفس العمود
+    var n = String(cleanNum(row[ctx.iN] === undefined ? "" : row[ctx.iN])).replace(/\D/g, "");
+    if (n.length < 6 || n.length > 15) return;
+    counts[n] = (counts[n] || 0) + 1;
+    var tk = towerKeyFor(row, ctx.iSite, ctx.iA, ctx.iO, ctx.p);
+    if (tk) { towerC[n] = towerC[n] || {}; towerC[n][tk] = (towerC[n][tk] || 0) + 1; }
+    var dt = ctx.pr ? recordDateTime(row, ctx.pr, ctx.headers) : null;
+    if (dt) { if (!hours[n]) { hours[n] = []; for (var i = 0; i < 24; i++) hours[n][i] = 0; } hours[n][dt.getHours()]++; }
+  });
+  var keys = Object.keys(counts);
+  if (!keys.length) return null;
+  keys.sort(function (a, b) { return counts[b] - counts[a] || (a < b ? -1 : 1); });
+  var box = mkCard(t("top5_title"));
+  var note = document.createElement("p"); note.className = "note"; note.style.margin = "0 0 10px";
+  note.textContent = t("top5_note"); box.appendChild(note);
+  keys.slice(0, 5).forEach(function (n, i) {
+    var row = document.createElement("div"); row.className = "item top5Row";
+    var left = document.createElement("div"); left.className = "top5Left";
+    var nm = document.createElement("span"); nm.className = "num"; nm.setAttribute("data-num", n);
+    nm.setAttribute("data-pre", (i + 1) + ". "); nm.textContent = (i + 1) + ". " + n;
+    left.appendChild(nm);
+    var tws = Object.keys(towerC[n] || {}).sort(function (x, y) { return towerC[n][y] - towerC[n][x]; });
+    if (tws.length) {
+      var t1 = document.createElement("div"); t1.className = "extra";
+      t1.textContent = t("top5_tower") + " " + towerLabelFor(tws[0]) + " (" + towerC[n][tws[0]] + ")";
+      left.appendChild(t1);
+    }
+    var hr = hours[n] || [];
+    var peaks = hr.map(function (c, h) { return { h: h, c: c }; }).filter(function (x) { return x.c > 0; })
+      .sort(function (x, y) { return y.c - x.c || x.h - y.h; }).slice(0, 3);
+    if (peaks.length) {
+      var t2 = document.createElement("div"); t2.className = "extra"; t2.setAttribute("dir", "rtl");
+      t2.appendChild(document.createTextNode(t("top5_hours") + " "));
+      peaks.forEach(function (x, k) {
+        if (k) t2.appendChild(document.createTextNode(" · "));
+        var b = document.createElement("b"); b.className = "top5Hour"; b.setAttribute("dir", "ltr");
+        b.textContent = hourLabel(x.h) + " (" + x.c + ")"; t2.appendChild(b);
+      });
+      left.appendChild(t2);
+    }
+    var inp = document.createElement("input"); inp.type = "text"; inp.className = "nameInp no-print";
+    inp.setAttribute("placeholder", t("top5_name_ph")); inp.setAttribute("aria-label", t("top5_name_ph"));
+    inp.value = numLabelOf(n);
+    var tmr = null;
+    inp.addEventListener("input", function () {
+      var v = inp.value;
+      if (tmr) clearTimeout(tmr);
+      tmr = setTimeout(function () { setNumLabel(n, v); applyNumLabels(); repaintLabelsList(); }, 250);
+    });
+    left.appendChild(inp);
+    var cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = counts[n];
+    row.appendChild(left); row.appendChild(cnt); box.appendChild(row);
+  });
+  applyNumLabels();
+  return box;
+}
+
+/* ---- 9) إدارة أسماء الأرقام ---- */
+function repaintLabelsList() {
+  var box = document.getElementById("lblList");
+  if (!box) return;
+  box.textContent = "";
+  var L = loadNumLabels();
+  var keys = Object.keys(L).sort(function (a, b) { return String(L[a]).localeCompare(String(L[b])); });
+  if (!keys.length) { var e = document.createElement("div"); e.className = "note"; e.textContent = t("labels_none"); box.appendChild(e); return; }
+  keys.forEach(function (k) {
+    var row = document.createElement("div"); row.className = "item lblRow";
+    var left = document.createElement("div"); left.className = "lblLeft";
+    var nm = document.createElement("span"); nm.className = "lblName"; nm.textContent = L[k];
+    var num = document.createElement("span"); num.className = "num"; num.setAttribute("data-num", k);
+    num.setAttribute("dir", "ltr"); num.textContent = k;
+    left.appendChild(nm); left.appendChild(num);
+    var del = document.createElement("button"); del.type = "button"; del.className = "lblDel no-print";
+    del.textContent = "✕"; del.title = t("labels_del"); del.setAttribute("aria-label", t("labels_del"));
+    del.addEventListener("click", function () { var o = loadNumLabels(); delete o[k]; saveNumLabels(o); applyNumLabels(); repaintLabelsList(); });
+    row.appendChild(left); row.appendChild(del); box.appendChild(row);
+  });
+}
+function renderLabelsCard() {
+  var box = mkCard(t("labels_title"));
+  var note = document.createElement("p"); note.className = "note"; note.style.margin = "0 0 10px";
+  note.textContent = t("labels_note"); box.appendChild(note);
+
+  var form = document.createElement("div"); form.className = "lblForm no-print";
+  var numIn = document.createElement("input"); numIn.type = "text"; numIn.id = "lblNum";
+  numIn.setAttribute("placeholder", t("labels_num_ph")); numIn.setAttribute("dir", "ltr"); numIn.setAttribute("inputmode", "tel");
+  var nameIn = document.createElement("input"); nameIn.type = "text"; nameIn.id = "lblName";
+  nameIn.setAttribute("placeholder", t("labels_name_ph"));
+  var save = document.createElement("button"); save.type = "button"; save.id = "lblSave"; save.textContent = t("labels_save");
+  form.appendChild(numIn); form.appendChild(nameIn); form.appendChild(save); box.appendChild(form);
+  var msg = document.createElement("div"); msg.className = "note"; msg.id = "lblMsg"; box.appendChild(msg);
+
+  function doSave() {
+    var n = cleanNum(numIn.value), nm = nameIn.value;
+    if (!n || !String(nm).trim()) { msg.className = "note err"; msg.textContent = t("labels_bad"); return; }
+    var ok = setNumLabel(n, nm);
+    msg.className = ok ? "note ok2" : "note err";
+    msg.textContent = ok ? t("labels_saved") : t("labels_storage_off");
+    numIn.value = ""; nameIn.value = "";
+    applyNumLabels(); repaintLabelsList();
+  }
+  save.addEventListener("click", doSave);
+  nameIn.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); doSave(); } });
+
+  var list = document.createElement("div"); list.id = "lblList"; box.appendChild(list);
+
+  var bar = document.createElement("div"); bar.className = "row no-print"; bar.style.marginTop = "10px";
+  var exp = document.createElement("button"); exp.type = "button"; exp.className = "lblIo"; exp.textContent = t("labels_export");
+  exp.addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(loadNumLabels(), null, 2)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "number-names.json"; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+  });
+  var impBtn = document.createElement("button"); impBtn.type = "button"; impBtn.className = "lblIo"; impBtn.textContent = t("labels_import");
+  var imp = document.createElement("input"); imp.type = "file"; imp.accept = ".json,application/json"; imp.style.display = "none";
+  impBtn.addEventListener("click", function () { imp.click(); });
+  imp.addEventListener("change", function () {
+    var f = imp.files && imp.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var add = 0;
+      try {
+        var obj = JSON.parse(String(r.result));
+        if (!obj || typeof obj !== "object") throw new Error("bad");
+        var cur = loadNumLabels();
+        Object.keys(obj).forEach(function (k) { var kk = cleanNum(k); if (kk && String(obj[k]).trim()) { cur[kk] = String(obj[k]).trim(); add++; } });
+        saveNumLabels(cur);
+        msg.className = "note ok2"; msg.textContent = t("labels_imported", { n: add });
+        applyNumLabels(); repaintLabelsList();
+      } catch (e) { msg.className = "note err"; msg.textContent = t("labels_import_fail"); }
+      imp.value = "";
+    };
+    r.readAsText(f);
+  });
+  bar.appendChild(exp); bar.appendChild(impBtn); bar.appendChild(imp); box.appendChild(bar);
+
+  repaintLabelsList();
+  return box;
 }
 
 function fmtDuration(totalSec) {
